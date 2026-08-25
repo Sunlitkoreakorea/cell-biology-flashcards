@@ -16,6 +16,49 @@ function shuffle(arr) {
   return a;
 }
 
+/* ---- Short-answer similarity grading ---- */
+function normalizeAnswer(s) {
+  return String(s).toLowerCase().replace(/[\s.,·()\-–—'"]/g, "");
+}
+
+function bigrams(s) {
+  if (s.length < 2) return [s];
+  const arr = [];
+  for (let i = 0; i < s.length - 1; i++) arr.push(s.slice(i, i + 2));
+  return arr;
+}
+
+function diceSimilarity(a, b) {
+  if (a === b) return 1;
+  const A = bigrams(a);
+  const B = bigrams(b);
+  if (!A.length || !B.length) return 0;
+  const counts = {};
+  A.forEach((g) => (counts[g] = (counts[g] || 0) + 1));
+  let overlap = 0;
+  B.forEach((g) => {
+    if (counts[g] > 0) {
+      overlap++;
+      counts[g]--;
+    }
+  });
+  return (2 * overlap) / (A.length + B.length);
+}
+
+function gradeShortAnswer(userInput, acceptList) {
+  const norm = normalizeAnswer(userInput);
+  if (!norm) return { correct: false, score: 0 };
+  let best = 0;
+  acceptList.forEach((ans) => {
+    const na = normalizeAnswer(ans);
+    const sim = diceSimilarity(norm, na);
+    const contains = na.length > 1 && (norm.includes(na) || na.includes(norm));
+    const score = contains ? Math.max(sim, 0.85) : sim;
+    if (score > best) best = score;
+  });
+  return { correct: best >= 0.6, score: best };
+}
+
 /* ---------------- Home page ---------------- */
 if (page === "home") {
   fetch("data/decks.json")
@@ -49,18 +92,23 @@ if (page === "study") {
       const meta = decks.find((d) => d.id === deckId);
       if (!meta) {
         document.getElementById("deckTitle").textContent = "덱을 찾을 수 없어요";
-        return;
+        return null;
       }
       document.getElementById("deckTitle").textContent = `${meta.chapter} · ${meta.title}`;
-      return fetch(meta.file).then((r) => r.json());
+      const deckPromise = fetch(meta.file).then((r) => r.json());
+      const quizPromise = meta.quiz ? fetch(meta.quiz).then((r) => r.json()) : Promise.resolve(null);
+      return Promise.all([deckPromise, quizPromise]).then(([deck, quiz]) => ({ meta, deck, quiz }));
     })
-    .then((deck) => {
-      if (!deck) return;
+    .then((result) => {
+      if (!result) return;
+      const { meta, deck, quiz } = result;
       document.getElementById("deckSubtitle").textContent = `총 ${deck.organisms.length}개 모델생물체 · 출처: ${deck.source}`;
       initModes();
       initCards(deck.organisms);
       initMatch(deck.organisms);
       initTable(deck.organisms);
+      initExam(deck.organisms, quiz);
+      initPdf(meta);
     });
 
   function initModes() {
@@ -310,5 +358,185 @@ if (page === "study") {
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
+  }
+
+  /* ---- Exam mode: matching-select + multiple choice + short answer ---- */
+  function initExam(organisms, quiz) {
+    const area = document.getElementById("examArea");
+    area.innerHTML = "";
+
+    if (!quiz) {
+      area.appendChild(el("div", "empty-note", "이 덱에는 아직 예상 문제가 없어요."));
+      return;
+    }
+
+    area.appendChild(el("div", "exam-section-title", "1. 학명 매칭"));
+    const matchOrder = shuffle(organisms);
+    const sciOptions = shuffle(organisms.map((o) => o.scientificName));
+    matchOrder.forEach((o, i) => {
+      const row = el("div", "exam-q");
+      row.dataset.kind = "match";
+      row.appendChild(el("div", "q-num", `Q${i + 1}`));
+      const line = el("div", "match-row");
+      line.appendChild(el("div", "m-name", o.koreanName));
+      line.appendChild(el("div", "m-icon", "→"));
+      const select = document.createElement("select");
+      select.className = "match-select";
+      select.appendChild(new Option("학명 선택…", ""));
+      sciOptions.forEach((s) => select.appendChild(new Option(s, s)));
+      select.dataset.correct = o.scientificName;
+      line.appendChild(select);
+      row.appendChild(line);
+      row.appendChild(el("div", "feedback-line", ""));
+      area.appendChild(row);
+    });
+
+    area.appendChild(el("div", "exam-section-title", "2. 객관식"));
+    (quiz.multipleChoice || []).forEach((q, i) => {
+      const box = el("div", "exam-q");
+      box.dataset.kind = "mc";
+      box.dataset.correct = q.answer;
+      box.appendChild(el("div", "q-num", `Q${i + 1}`));
+      box.appendChild(el("div", "q-text", q.question));
+      const list = el("div", "choice-list");
+      const name = `mc-${i}`;
+      q.choices.forEach((c) => {
+        const label = el("label", "choice-item");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = name;
+        input.value = c;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(c));
+        label.addEventListener("click", () => {
+          list.querySelectorAll(".choice-item").forEach((li) => li.classList.remove("picked"));
+          label.classList.add("picked");
+        });
+        list.appendChild(label);
+      });
+      box.appendChild(list);
+      box.appendChild(el("div", "feedback-line", ""));
+      area.appendChild(box);
+    });
+
+    area.appendChild(el("div", "exam-section-title", "3. 서술형 (단답)"));
+    (quiz.shortAnswer || []).forEach((q, i) => {
+      const box = el("div", "exam-q");
+      box.dataset.kind = "sa";
+      box.appendChild(el("div", "q-num", `Q${i + 1}`));
+      box.appendChild(el("div", "q-text", q.question));
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "short-input";
+      input.placeholder = "답을 입력하세요";
+      input.dataset.accept = JSON.stringify(q.accept);
+      box.appendChild(input);
+      box.appendChild(el("div", "feedback-line", ""));
+      area.appendChild(box);
+    });
+
+    const summary = el("div", "score-summary");
+    const totalEl = el("div", "total", "채점하기를 눌러 결과를 확인하세요");
+    const btnRow = el("div");
+    const gradeBtn = el("button", "primary", "채점하기");
+    const resetBtn = el("button", "secondary", "다시 풀기");
+    resetBtn.style.marginLeft = "8px";
+    btnRow.appendChild(gradeBtn);
+    btnRow.appendChild(resetBtn);
+    summary.appendChild(totalEl);
+    summary.appendChild(btnRow);
+    area.appendChild(summary);
+
+    gradeBtn.addEventListener("click", () => {
+      let correctCount = 0;
+      let total = 0;
+
+      area.querySelectorAll('.exam-q[data-kind="match"]').forEach((row) => {
+        total++;
+        const select = row.querySelector("select");
+        const fb = row.querySelector(".feedback-line");
+        const isCorrect = select.value !== "" && select.value === select.dataset.correct;
+        row.classList.remove("graded", "correct", "wrong");
+        row.classList.add("graded", isCorrect ? "correct" : "wrong");
+        if (isCorrect) {
+          correctCount++;
+          fb.textContent = "정답";
+          fb.className = "feedback-line correct";
+        } else {
+          fb.textContent = `오답 · 정답: ${select.dataset.correct}`;
+          fb.className = "feedback-line wrong";
+        }
+      });
+
+      area.querySelectorAll('.exam-q[data-kind="mc"]').forEach((box) => {
+        total++;
+        const correct = box.dataset.correct;
+        const picked = box.querySelector('input[type="radio"]:checked');
+        const fb = box.querySelector(".feedback-line");
+        box.querySelectorAll(".choice-item").forEach((li) => {
+          const input = li.querySelector("input");
+          li.classList.remove("correct-choice", "wrong-choice");
+          if (input.value === correct) li.classList.add("correct-choice");
+          else if (picked && input.value === picked.value) li.classList.add("wrong-choice");
+        });
+        const isCorrect = !!picked && picked.value === correct;
+        box.classList.remove("graded", "correct", "wrong");
+        box.classList.add("graded", isCorrect ? "correct" : "wrong");
+        if (isCorrect) {
+          correctCount++;
+          fb.textContent = "정답";
+          fb.className = "feedback-line correct";
+        } else {
+          fb.textContent = picked ? `오답 · 정답: ${correct}` : `무응답 · 정답: ${correct}`;
+          fb.className = "feedback-line wrong";
+        }
+      });
+
+      area.querySelectorAll('.exam-q[data-kind="sa"]').forEach((box) => {
+        total++;
+        const input = box.querySelector("input");
+        const accept = JSON.parse(input.dataset.accept);
+        const fb = box.querySelector(".feedback-line");
+        const result = gradeShortAnswer(input.value, accept);
+        box.classList.remove("graded", "correct", "wrong");
+        box.classList.add("graded", result.correct ? "correct" : "wrong");
+        if (result.correct) {
+          correctCount++;
+          fb.textContent = `정답으로 인정 (유사도 ${Math.round(result.score * 100)}%)`;
+          fb.className = "feedback-line correct";
+        } else {
+          fb.textContent = `오답 (유사도 ${Math.round(result.score * 100)}%) · 모범답안: ${accept[0]}`;
+          fb.className = "feedback-line wrong";
+        }
+      });
+
+      totalEl.textContent = `${correctCount} / ${total} 정답`;
+      summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    resetBtn.addEventListener("click", () => initExam(organisms, quiz));
+  }
+
+  /* ---- Original PDF viewer ---- */
+  function initPdf(meta) {
+    const area = document.getElementById("pdfArea");
+    area.innerHTML = "";
+    if (!meta.pdf) {
+      area.appendChild(el("div", "empty-note", "이 덱에는 등록된 원본 PDF가 없어요."));
+      return;
+    }
+    const toolbar = el("div", "pdf-toolbar");
+    toolbar.appendChild(el("div", "pdf-name", meta.pdfName || meta.pdf));
+    const link = el("a", "chip", "새 탭에서 열기");
+    link.href = meta.pdf;
+    link.target = "_blank";
+    link.rel = "noopener";
+    toolbar.appendChild(link);
+    area.appendChild(toolbar);
+
+    const frame = document.createElement("iframe");
+    frame.className = "pdf-frame";
+    frame.src = meta.pdf;
+    area.appendChild(frame);
   }
 }

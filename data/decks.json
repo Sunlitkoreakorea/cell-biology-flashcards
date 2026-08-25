@@ -4,6 +4,9 @@
     "chapter": "1차시",
     "title": "모델생물체 비교",
     "file": "data/model-organisms.json",
+    "quiz": "data/model-organisms-quiz.json",
+    "pdf": "pdfs/model-organisms.pdf",
+    "pdfName": "[세생1차시] 모델생물체 비교(시험범위).pdf",
     "count": 7
   }
 ]

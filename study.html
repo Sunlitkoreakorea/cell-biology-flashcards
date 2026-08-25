@@ -19,7 +19,9 @@
     <div class="mode-tabs">
       <button data-mode="cards" class="active">카드 학습</button>
       <button data-mode="match">학명 매칭 게임</button>
+      <button data-mode="exam">예상 문제</button>
       <button data-mode="table">전체 표 보기</button>
+      <button data-mode="pdf">원본 PDF</button>
     </div>
 
     <!-- Flashcard panel -->
@@ -52,11 +54,21 @@
       <div id="matchArea"></div>
     </section>
 
+    <!-- Exam panel -->
+    <section id="panel-exam" class="panel">
+      <div id="examArea"></div>
+    </section>
+
     <!-- Table panel -->
     <section id="panel-table" class="panel">
       <div class="table-scroll">
         <table class="ref-table" id="refTable"></table>
       </div>
+    </section>
+
+    <!-- PDF panel -->
+    <section id="panel-pdf" class="panel">
+      <div id="pdfArea"></div>
     </section>
   </div>
 
