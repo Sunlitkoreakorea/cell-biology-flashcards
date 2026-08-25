@@ -380,60 +380,67 @@ if (page === "study") {
       return;
     }
 
-    const categories = [];
-    [quiz.multipleChoice || [], quiz.shortAnswer || []].forEach((list) => {
-      list.forEach((it) => {
-        const cat = it.category || "기타";
-        if (!categories.includes(cat)) categories.push(cat);
-      });
-    });
+    const allMc = quiz.multipleChoice || [];
+    const allSa = quiz.shortAnswer || [];
 
-    function countsFor(cat) {
-      const matchCards = cat === "전체" ? cards : cards.filter((c) => (c.category || "기타") === cat);
-      const mc = (quiz.multipleChoice || []).filter((q) => cat === "전체" || (q.category || "기타") === cat).length;
-      const sa = (quiz.shortAnswer || []).filter((q) => cat === "전체" || (q.category || "기타") === cat).length;
-      const match = matchCards.length >= 3 ? matchCards.length : 0;
-      return { match, mc, sa, total: match + mc + sa };
+    function categoryCount(list) {
+      return new Set(list.map((q) => q.category || "기타")).size;
     }
 
-    function breakdownText(c) {
-      const parts = [];
-      if (c.match) parts.push(`짝맞추기 ${c.match}`);
-      if (c.mc) parts.push(`객관식 ${c.mc}`);
-      if (c.sa) parts.push(`서술형 ${c.sa}`);
-      return parts.join(" · ");
-    }
+    const typeDefs = [
+      {
+        key: "전체",
+        label: "전체 문제 풀기",
+        tag: "전체",
+        count: cards.length + allMc.length + allSa.length,
+        countLabel: `${cards.length + allMc.length + allSa.length}문항`,
+        breakdown: `짝맞추기 ${cards.length} · 객관식 ${allMc.length} · 서술형 ${allSa.length}`,
+      },
+      {
+        key: "match",
+        label: "짝 맞추기 (용어 ↔ 정식 명칭)",
+        tag: "유형",
+        count: cards.length,
+        countLabel: `${cards.length}쌍`,
+        breakdown: "이름과 정식 명칭을 연결해보세요",
+      },
+      {
+        key: "mc",
+        label: "객관식",
+        tag: "유형",
+        count: allMc.length,
+        countLabel: `${allMc.length}문항`,
+        breakdown: allMc.length ? `${categoryCount(allMc)}개 주제 포함` : "",
+      },
+      {
+        key: "sa",
+        label: "서술형 (단답)",
+        tag: "유형",
+        count: allSa.length,
+        countLabel: `${allSa.length}문항`,
+        breakdown: allSa.length ? `${categoryCount(allSa)}개 주제 포함 · 단어 유사도로 채점` : "",
+      },
+    ];
 
     function renderMenu() {
       area.innerHTML = "";
       area.appendChild(el("div", "exam-section-title", "문제 유형을 선택하세요"));
 
       const grid = el("div", "deck-grid");
-
-      const allCounts = countsFor("전체");
-      const allBtn = el("button", "deck-card");
-      allBtn.appendChild(el("div", "chapter-tag", "전체"));
-      allBtn.appendChild(el("h3", null, "전체 문제 풀기"));
-      allBtn.appendChild(el("div", "count", `${allCounts.total}문항`));
-      allBtn.appendChild(el("div", "breakdown", breakdownText(allCounts)));
-      allBtn.addEventListener("click", () => renderQuiz("전체"));
-      grid.appendChild(allBtn);
-
-      categories.forEach((cat) => {
-        const c = countsFor(cat);
+      typeDefs.forEach((t) => {
+        if (!t.count) return;
         const btn = el("button", "deck-card");
-        btn.appendChild(el("div", "chapter-tag", "유형"));
-        btn.appendChild(el("h3", null, cat));
-        btn.appendChild(el("div", "count", `${c.total}문항`));
-        btn.appendChild(el("div", "breakdown", breakdownText(c)));
-        btn.addEventListener("click", () => renderQuiz(cat));
+        btn.appendChild(el("div", "chapter-tag", t.tag));
+        btn.appendChild(el("h3", null, t.label));
+        btn.appendChild(el("div", "count", t.countLabel));
+        if (t.breakdown) btn.appendChild(el("div", "breakdown", t.breakdown));
+        btn.addEventListener("click", () => renderQuiz(t.key));
         grid.appendChild(btn);
       });
-
       area.appendChild(grid);
     }
 
-    function renderQuiz(activeCategory) {
+    function renderQuiz(type) {
       area.innerHTML = "";
 
       const backLink = el("button", "chip", "← 문제 유형 선택으로");
@@ -441,23 +448,24 @@ if (page === "study") {
       backLink.addEventListener("click", renderMenu);
       area.appendChild(backLink);
 
-      area.appendChild(el("div", "exam-section-title", activeCategory === "전체" ? "전체 문제" : activeCategory));
+      const typeDef = typeDefs.find((t) => t.key === type);
+      area.appendChild(el("div", "exam-section-title", typeDef ? typeDef.label : type));
 
-      const matchCards = activeCategory === "전체" ? cards : cards.filter((c) => (c.category || "기타") === activeCategory);
-      const mcItems = (quiz.multipleChoice || []).filter((q) => activeCategory === "전체" || (q.category || "기타") === activeCategory);
-      const saItems = (quiz.shortAnswer || []).filter((q) => activeCategory === "전체" || (q.category || "기타") === activeCategory);
+      const showMatch = type === "전체" || type === "match";
+      const showMc = type === "전체" || type === "mc";
+      const showSa = type === "전체" || type === "sa";
 
       let qNum = 0;
 
-      if (matchCards.length >= 3) {
-        area.appendChild(el("div", "exam-section-title", "짝 맞추기 (용어 ↔ 정식 명칭)"));
-        const matchOrder = shuffle(matchCards);
-        const akaOptions = shuffle(matchCards.map((o) => o.aka));
+      if (showMatch && cards.length >= 3) {
+        const matchOrder = shuffle(cards);
+        const akaOptions = shuffle(cards.map((o) => o.aka));
         matchOrder.forEach((o) => {
           qNum++;
           const row = el("div", "exam-q");
           row.dataset.kind = "match";
           row.appendChild(el("div", "q-num", `Q${qNum}`));
+          if (o.category) row.appendChild(el("div", "q-tag", o.category));
           const line = el("div", "match-row");
           line.appendChild(el("div", "m-name", o.term));
           line.appendChild(el("div", "m-icon", "→"));
@@ -473,15 +481,14 @@ if (page === "study") {
         });
       }
 
-      if (mcItems.length) {
-        area.appendChild(el("div", "exam-section-title", "객관식"));
-        mcItems.forEach((q) => {
+      if (showMc && allMc.length) {
+        allMc.forEach((q) => {
           qNum++;
           const box = el("div", "exam-q");
           box.dataset.kind = "mc";
           box.dataset.correct = q.answer;
           box.appendChild(el("div", "q-num", `Q${qNum}`));
-          if (activeCategory === "전체" && q.category) box.appendChild(el("div", "q-tag", q.category));
+          if (q.category) box.appendChild(el("div", "q-tag", q.category));
           box.appendChild(el("div", "q-text", q.question));
           const list = el("div", "choice-list");
           const name = `mc-${qNum}`;
@@ -505,14 +512,13 @@ if (page === "study") {
         });
       }
 
-      if (saItems.length) {
-        area.appendChild(el("div", "exam-section-title", "서술형 (단답)"));
-        saItems.forEach((q) => {
+      if (showSa && allSa.length) {
+        allSa.forEach((q) => {
           qNum++;
           const box = el("div", "exam-q");
           box.dataset.kind = "sa";
           box.appendChild(el("div", "q-num", `Q${qNum}`));
-          if (activeCategory === "전체" && q.category) box.appendChild(el("div", "q-tag", q.category));
+          if (q.category) box.appendChild(el("div", "q-tag", q.category));
           box.appendChild(el("div", "q-text", q.question));
           const input = document.createElement("input");
           input.type = "text";
@@ -604,7 +610,7 @@ if (page === "study") {
         summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
-      resetBtn.addEventListener("click", () => renderQuiz(activeCategory));
+      resetBtn.addEventListener("click", () => renderQuiz(type));
     }
 
     renderMenu();
