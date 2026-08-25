@@ -370,7 +370,7 @@ if (page === "study") {
     table.appendChild(tbody);
   }
 
-  /* ---- Exam mode: category filter -> matching-select + multiple choice + short answer ---- */
+  /* ---- Exam mode: pick a question type from a menu, then answer just that set ---- */
   function initExam(cards, quiz) {
     const area = document.getElementById("examArea");
     area.innerHTML = "";
@@ -388,30 +388,64 @@ if (page === "study") {
       });
     });
 
-    let activeCategory = "전체";
+    function countsFor(cat) {
+      const matchCards = cat === "전체" ? cards : cards.filter((c) => (c.category || "기타") === cat);
+      const mc = (quiz.multipleChoice || []).filter((q) => cat === "전체" || (q.category || "기타") === cat).length;
+      const sa = (quiz.shortAnswer || []).filter((q) => cat === "전체" || (q.category || "기타") === cat).length;
+      const match = matchCards.length >= 3 ? matchCards.length : 0;
+      return { match, mc, sa, total: match + mc + sa };
+    }
 
-    function renderQuestions() {
+    function breakdownText(c) {
+      const parts = [];
+      if (c.match) parts.push(`짝맞추기 ${c.match}`);
+      if (c.mc) parts.push(`객관식 ${c.mc}`);
+      if (c.sa) parts.push(`서술형 ${c.sa}`);
+      return parts.join(" · ");
+    }
+
+    function renderMenu() {
+      area.innerHTML = "";
+      area.appendChild(el("div", "exam-section-title", "문제 유형을 선택하세요"));
+
+      const grid = el("div", "deck-grid");
+
+      const allCounts = countsFor("전체");
+      const allBtn = el("button", "deck-card");
+      allBtn.appendChild(el("div", "chapter-tag", "전체"));
+      allBtn.appendChild(el("h3", null, "전체 문제 풀기"));
+      allBtn.appendChild(el("div", "count", `${allCounts.total}문항`));
+      allBtn.appendChild(el("div", "breakdown", breakdownText(allCounts)));
+      allBtn.addEventListener("click", () => renderQuiz("전체"));
+      grid.appendChild(allBtn);
+
+      categories.forEach((cat) => {
+        const c = countsFor(cat);
+        const btn = el("button", "deck-card");
+        btn.appendChild(el("div", "chapter-tag", "유형"));
+        btn.appendChild(el("h3", null, cat));
+        btn.appendChild(el("div", "count", `${c.total}문항`));
+        btn.appendChild(el("div", "breakdown", breakdownText(c)));
+        btn.addEventListener("click", () => renderQuiz(cat));
+        grid.appendChild(btn);
+      });
+
+      area.appendChild(grid);
+    }
+
+    function renderQuiz(activeCategory) {
       area.innerHTML = "";
 
-      const filterRow = el("div", "toolbar-buttons category-filter");
-      const allChip = el("button", "chip" + (activeCategory === "전체" ? " on" : ""), "전체");
-      allChip.addEventListener("click", () => { activeCategory = "전체"; renderQuestions(); });
-      filterRow.appendChild(allChip);
-      categories.forEach((cat) => {
-        const chip = el("button", "chip" + (activeCategory === cat ? " on" : ""), cat);
-        chip.addEventListener("click", () => { activeCategory = cat; renderQuestions(); });
-        filterRow.appendChild(chip);
-      });
-      area.appendChild(filterRow);
+      const backLink = el("button", "chip", "← 문제 유형 선택으로");
+      backLink.style.marginBottom = "16px";
+      backLink.addEventListener("click", renderMenu);
+      area.appendChild(backLink);
+
+      area.appendChild(el("div", "exam-section-title", activeCategory === "전체" ? "전체 문제" : activeCategory));
 
       const matchCards = activeCategory === "전체" ? cards : cards.filter((c) => (c.category || "기타") === activeCategory);
       const mcItems = (quiz.multipleChoice || []).filter((q) => activeCategory === "전체" || (q.category || "기타") === activeCategory);
       const saItems = (quiz.shortAnswer || []).filter((q) => activeCategory === "전체" || (q.category || "기타") === activeCategory);
-
-      if (!matchCards.length && !mcItems.length && !saItems.length) {
-        area.appendChild(el("div", "empty-note", "이 카테고리에는 문제가 없어요."));
-        return;
-      }
 
       let qNum = 0;
 
@@ -570,10 +604,10 @@ if (page === "study") {
         summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
-      resetBtn.addEventListener("click", renderQuestions);
+      resetBtn.addEventListener("click", () => renderQuiz(activeCategory));
     }
 
-    renderQuestions();
+    renderMenu();
   }
 
   /* ---- Original PDF viewer ---- */
