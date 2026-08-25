@@ -102,12 +102,13 @@ if (page === "study") {
     .then((result) => {
       if (!result) return;
       const { meta, deck, quiz } = result;
-      document.getElementById("deckSubtitle").textContent = `총 ${deck.organisms.length}개 모델생물체 · 출처: ${deck.source}`;
+      const cards = deck.cards;
+      document.getElementById("deckSubtitle").textContent = `총 ${cards.length}개 항목 · 출처: ${deck.source}`;
       initModes();
-      initCards(deck.organisms);
-      initMatch(deck.organisms);
-      initTable(deck.organisms);
-      initExam(deck.organisms, quiz);
+      initCards(cards);
+      initMatch(cards);
+      initTable(cards);
+      initExam(cards, quiz);
       initPdf(meta);
     });
 
@@ -124,10 +125,10 @@ if (page === "study") {
   }
 
   /* ---- Flashcard mode ---- */
-  function initCards(organisms) {
-    let order = organisms.map((_, i) => i);
+  function initCards(cards) {
+    let order = cards.map((_, i) => i);
     let idx = 0;
-    let direction = "name2sci"; // name2sci | sci2name
+    let direction = "term2aka"; // term2aka | aka2term
     let flipped = false;
 
     const cardEl = document.getElementById("flashcard");
@@ -153,36 +154,36 @@ if (page === "study") {
     }
 
     function render() {
-      const o = organisms[order[idx]];
+      const o = cards[order[idx]];
       flipped = false;
       cardEl.classList.remove("flipped");
-      progressEl.textContent = `${idx + 1} / ${organisms.length}`;
+      progressEl.textContent = `${idx + 1} / ${cards.length}`;
 
       frontEl.innerHTML = "";
-      const eyebrow = el("div", "eyebrow", direction === "name2sci" ? "모델생물체" : "학명");
-      const main = el("div", "main-text", direction === "name2sci" ? o.koreanName : o.scientificName);
-      if (direction === "sci2name") main.style.fontStyle = "italic";
+      const eyebrow = el("div", "eyebrow", direction === "term2aka" ? "용어" : "정식 명칭");
+      const main = el("div", "main-text", direction === "term2aka" ? o.term : o.aka);
+      if (direction === "aka2term") main.style.fontStyle = "italic";
       frontEl.appendChild(eyebrow);
       frontEl.appendChild(main);
       frontEl.appendChild(el("div", "hint", "클릭 또는 스페이스바로 뒤집기"));
 
       backEl.innerHTML = "";
       const backHeader = el("div", "info-block");
-      const headerLabel = el("div", "eyebrow", direction === "name2sci" ? "학명 / 분류군" : "모델생물체 / 분류군");
-      const headerMain = el("div", "main-text", direction === "name2sci" ? o.scientificName : o.koreanName);
+      const headerLabel = el("div", "eyebrow", direction === "term2aka" ? "정식 명칭 / 분류" : "용어 / 분류");
+      const headerMain = el("div", "main-text", direction === "term2aka" ? o.aka : o.term);
       headerMain.style.fontSize = "1.25rem";
-      if (direction === "name2sci") headerMain.style.fontStyle = "italic";
+      if (direction === "term2aka") headerMain.style.fontStyle = "italic";
       backHeader.appendChild(headerLabel);
       backHeader.appendChild(headerMain);
-      backHeader.appendChild(el("div", "sub-text", o.taxon));
+      backHeader.appendChild(el("div", "sub-text", o.category));
       backEl.appendChild(backHeader);
 
-      backEl.appendChild(infoBlock("세대주기 / 특징", `${o.cycle}` + (o.features.length ? listHtml(o.features) : "")));
-      backEl.appendChild(infoBlock("핵심 유용성", o.keyUses));
+      backEl.appendChild(infoBlock("요약 / 특징", `${o.summary}` + (o.details && o.details.length ? listHtml(o.details) : "")));
+      backEl.appendChild(infoBlock("핵심 포인트", o.keyPoint));
 
       if (o.special && o.special.length) {
         const sb = el("div", "special-block");
-        sb.appendChild(el("div", "label", "★ 선생님이 강조한 추가 특징"));
+        sb.appendChild(el("div", "label", "★ 선생님이 강조한 포인트"));
         const v = el("div", "value");
         v.innerHTML = listHtml(o.special);
         sb.appendChild(v);
@@ -203,12 +204,12 @@ if (page === "study") {
       if (e.code === "ArrowLeft") btnPrev.click();
     });
 
-    btnNext.addEventListener("click", () => { idx = (idx + 1) % organisms.length; render(); });
-    btnPrev.addEventListener("click", () => { idx = (idx - 1 + organisms.length) % organisms.length; render(); });
+    btnNext.addEventListener("click", () => { idx = (idx + 1) % cards.length; render(); });
+    btnPrev.addEventListener("click", () => { idx = (idx - 1 + cards.length) % cards.length; render(); });
     btnShuffle.addEventListener("click", () => { order = shuffle(order); idx = 0; render(); });
     btnDirection.addEventListener("click", () => {
-      direction = direction === "name2sci" ? "sci2name" : "name2sci";
-      btnDirection.textContent = direction === "name2sci" ? "방향: 이름→학명" : "방향: 학명→이름";
+      direction = direction === "term2aka" ? "aka2term" : "term2aka";
+      btnDirection.textContent = direction === "term2aka" ? "방향: 용어→정식명칭" : "방향: 정식명칭→용어";
       render();
     });
 
@@ -216,7 +217,7 @@ if (page === "study") {
   }
 
   /* ---- Matching game ---- */
-  function initMatch(organisms) {
+  function initMatch(cards) {
     const area = document.getElementById("matchArea");
     const statsEl = document.getElementById("matchStats");
     const btnRestart = document.getElementById("btnMatchRestart");
@@ -240,17 +241,17 @@ if (page === "study") {
       const leftCol = el("div", "match-col left");
       const rightCol = el("div", "match-col right");
 
-      const leftOrder = shuffle(organisms);
-      const rightOrder = shuffle(organisms);
+      const leftOrder = shuffle(cards);
+      const rightOrder = shuffle(cards);
 
       leftOrder.forEach((o) => {
-        const item = el("button", "match-item", o.koreanName);
+        const item = el("button", "match-item", o.term);
         item.dataset.id = o.id;
         item.addEventListener("click", () => onPick("left", item, o.id));
         leftCol.appendChild(item);
       });
       rightOrder.forEach((o) => {
-        const item = el("button", "match-item", o.scientificName);
+        const item = el("button", "match-item", o.aka);
         item.dataset.id = o.id;
         item.addEventListener("click", () => onPick("right", item, o.id));
         rightCol.appendChild(item);
@@ -263,7 +264,7 @@ if (page === "study") {
     }
 
     function updateStats() {
-      statsEl.textContent = `맞춘 개수: ${matched} / ${organisms.length} · 시도: ${attempts}`;
+      statsEl.textContent = `맞춘 개수: ${matched} / ${cards.length} · 시도: ${attempts}`;
     }
 
     function onPick(side, itemEl, id) {
@@ -294,7 +295,7 @@ if (page === "study") {
           selectedRight = null;
           locked = false;
           updateStats();
-          if (matched === organisms.length) finish();
+          if (matched === cards.length) finish();
         } else {
           selectedLeft.el.classList.add("wrong");
           selectedRight.el.classList.add("wrong");
@@ -327,32 +328,32 @@ if (page === "study") {
   }
 
   /* ---- Table view ---- */
-  function initTable(organisms) {
+  function initTable(cards) {
     const table = document.getElementById("refTable");
     table.innerHTML = "";
     const thead = el("thead");
     const headRow = el("tr");
-    ["모델생물체", "학명 / 분류군", "세대주기 / 특징", "핵심 유용성"].forEach((h) => headRow.appendChild(el("th", null, h)));
+    ["용어", "정식 명칭 / 분류", "요약 / 특징", "핵심 포인트"].forEach((h) => headRow.appendChild(el("th", null, h)));
     thead.appendChild(headRow);
     table.appendChild(thead);
 
     const tbody = el("tbody");
-    organisms.forEach((o) => {
+    cards.forEach((o) => {
       const tr = el("tr");
 
-      const tdName = el("td", null, o.koreanName);
-      if (o.special) tdName.appendChild(el("div", "special-tag", "★ 추가 특징"));
+      const tdName = el("td", null, o.term);
+      if (o.special) tdName.appendChild(el("div", "special-tag", "★ 추가 포인트"));
       tr.appendChild(tdName);
 
       const tdSci = el("td", "sci");
-      tdSci.innerHTML = `${o.scientificName}<br><span style="font-style:normal;color:var(--text-muted);font-size:0.8rem">${o.taxon}</span>`;
+      tdSci.innerHTML = `${o.aka}<br><span style="font-style:normal;color:var(--text-muted);font-size:0.8rem">${o.category}</span>`;
       tr.appendChild(tdSci);
 
       const tdCycle = el("td");
-      tdCycle.innerHTML = `${o.cycle}` + (o.features.length ? "<ul>" + o.features.map((f) => `<li>${f}</li>`).join("") + "</ul>" : "");
+      tdCycle.innerHTML = `${o.summary}` + (o.details && o.details.length ? "<ul>" + o.details.map((f) => `<li>${f}</li>`).join("") + "</ul>" : "");
       tr.appendChild(tdCycle);
 
-      const tdUse = el("td", null, o.keyUses);
+      const tdUse = el("td", null, o.keyPoint);
       tr.appendChild(tdUse);
 
       tbody.appendChild(tr);
@@ -360,8 +361,8 @@ if (page === "study") {
     table.appendChild(tbody);
   }
 
-  /* ---- Exam mode: matching-select + multiple choice + short answer ---- */
-  function initExam(organisms, quiz) {
+  /* ---- Exam mode: matching-select + tagged multiple choice + short answer ---- */
+  function initExam(cards, quiz) {
     const area = document.getElementById("examArea");
     area.innerHTML = "";
 
@@ -370,21 +371,31 @@ if (page === "study") {
       return;
     }
 
-    area.appendChild(el("div", "exam-section-title", "1. 학명 매칭"));
-    const matchOrder = shuffle(organisms);
-    const sciOptions = shuffle(organisms.map((o) => o.scientificName));
+    function groupByCategory(items) {
+      const map = new Map();
+      items.forEach((it) => {
+        const cat = it.category || "기타";
+        if (!map.has(cat)) map.set(cat, []);
+        map.get(cat).push(it);
+      });
+      return map;
+    }
+
+    area.appendChild(el("div", "exam-section-title", "1. 짝 맞추기 (용어 ↔ 정식 명칭)"));
+    const matchOrder = shuffle(cards);
+    const akaOptions = shuffle(cards.map((o) => o.aka));
     matchOrder.forEach((o, i) => {
       const row = el("div", "exam-q");
       row.dataset.kind = "match";
       row.appendChild(el("div", "q-num", `Q${i + 1}`));
       const line = el("div", "match-row");
-      line.appendChild(el("div", "m-name", o.koreanName));
+      line.appendChild(el("div", "m-name", o.term));
       line.appendChild(el("div", "m-icon", "→"));
       const select = document.createElement("select");
       select.className = "match-select";
-      select.appendChild(new Option("학명 선택…", ""));
-      sciOptions.forEach((s) => select.appendChild(new Option(s, s)));
-      select.dataset.correct = o.scientificName;
+      select.appendChild(new Option("정식 명칭 선택…", ""));
+      akaOptions.forEach((s) => select.appendChild(new Option(s, s)));
+      select.dataset.correct = o.aka;
       line.appendChild(select);
       row.appendChild(line);
       row.appendChild(el("div", "feedback-line", ""));
@@ -392,47 +403,87 @@ if (page === "study") {
     });
 
     area.appendChild(el("div", "exam-section-title", "2. 객관식"));
-    (quiz.multipleChoice || []).forEach((q, i) => {
-      const box = el("div", "exam-q");
-      box.dataset.kind = "mc";
-      box.dataset.correct = q.answer;
-      box.appendChild(el("div", "q-num", `Q${i + 1}`));
-      box.appendChild(el("div", "q-text", q.question));
-      const list = el("div", "choice-list");
-      const name = `mc-${i}`;
-      q.choices.forEach((c) => {
-        const label = el("label", "choice-item");
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = name;
-        input.value = c;
-        label.appendChild(input);
-        label.appendChild(document.createTextNode(c));
-        label.addEventListener("click", () => {
-          list.querySelectorAll(".choice-item").forEach((li) => li.classList.remove("picked"));
-          label.classList.add("picked");
+    const mcGroups = groupByCategory(quiz.multipleChoice || []);
+    const jumpRow = el("div", "toolbar-buttons");
+    if (mcGroups.size > 1) {
+      jumpRow.style.flexWrap = "wrap";
+      jumpRow.style.marginBottom = "14px";
+      Array.from(mcGroups.keys()).forEach((cat) => {
+        const chip = el("button", "chip", cat);
+        const anchorId = `mc-cat-${cat.replace(/[^가-힣a-zA-Z0-9]/g, "")}`;
+        chip.addEventListener("click", () => {
+          document.getElementById(anchorId)?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
-        list.appendChild(label);
+        chip.dataset.anchor = anchorId;
+        jumpRow.appendChild(chip);
       });
-      box.appendChild(list);
-      box.appendChild(el("div", "feedback-line", ""));
-      area.appendChild(box);
+      area.appendChild(jumpRow);
+    }
+
+    let mcCounter = 0;
+    mcGroups.forEach((items, cat) => {
+      const anchorId = `mc-cat-${cat.replace(/[^가-힣a-zA-Z0-9]/g, "")}`;
+      const catTitle = el("div", "exam-section-title", cat);
+      catTitle.id = anchorId;
+      catTitle.style.fontSize = "0.92rem";
+      catTitle.style.marginTop = "20px";
+      catTitle.style.color = "var(--text-muted)";
+      area.appendChild(catTitle);
+
+      items.forEach((q) => {
+        mcCounter++;
+        const box = el("div", "exam-q");
+        box.dataset.kind = "mc";
+        box.dataset.correct = q.answer;
+        box.appendChild(el("div", "q-num", `Q${mcCounter}`));
+        box.appendChild(el("div", "q-text", q.question));
+        const list = el("div", "choice-list");
+        const name = `mc-${mcCounter}`;
+        q.choices.forEach((c) => {
+          const label = el("label", "choice-item");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = name;
+          input.value = c;
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(c));
+          label.addEventListener("click", () => {
+            list.querySelectorAll(".choice-item").forEach((li) => li.classList.remove("picked"));
+            label.classList.add("picked");
+          });
+          list.appendChild(label);
+        });
+        box.appendChild(list);
+        box.appendChild(el("div", "feedback-line", ""));
+        area.appendChild(box);
+      });
     });
 
     area.appendChild(el("div", "exam-section-title", "3. 서술형 (단답)"));
-    (quiz.shortAnswer || []).forEach((q, i) => {
-      const box = el("div", "exam-q");
-      box.dataset.kind = "sa";
-      box.appendChild(el("div", "q-num", `Q${i + 1}`));
-      box.appendChild(el("div", "q-text", q.question));
-      const input = document.createElement("input");
-      input.type = "text";
-      input.className = "short-input";
-      input.placeholder = "답을 입력하세요";
-      input.dataset.accept = JSON.stringify(q.accept);
-      box.appendChild(input);
-      box.appendChild(el("div", "feedback-line", ""));
-      area.appendChild(box);
+    const saGroups = groupByCategory(quiz.shortAnswer || []);
+    let saCounter = 0;
+    saGroups.forEach((items, cat) => {
+      const catTitle = el("div", "exam-section-title", cat);
+      catTitle.style.fontSize = "0.92rem";
+      catTitle.style.marginTop = "20px";
+      catTitle.style.color = "var(--text-muted)";
+      area.appendChild(catTitle);
+
+      items.forEach((q) => {
+        saCounter++;
+        const box = el("div", "exam-q");
+        box.dataset.kind = "sa";
+        box.appendChild(el("div", "q-num", `Q${saCounter}`));
+        box.appendChild(el("div", "q-text", q.question));
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "short-input";
+        input.placeholder = "답을 입력하세요";
+        input.dataset.accept = JSON.stringify(q.accept);
+        box.appendChild(input);
+        box.appendChild(el("div", "feedback-line", ""));
+        area.appendChild(box);
+      });
     });
 
     const summary = el("div", "score-summary");
@@ -514,7 +565,7 @@ if (page === "study") {
       summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    resetBtn.addEventListener("click", () => initExam(organisms, quiz));
+    resetBtn.addEventListener("click", () => initExam(cards, quiz));
   }
 
   /* ---- Original PDF viewer ---- */

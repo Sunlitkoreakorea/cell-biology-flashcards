@@ -1,5 +1,15 @@
 [
   {
+    "id": "cell-basics",
+    "chapter": "1차시",
+    "title": "생명의 기본 단위: 세포",
+    "file": "data/cell-basics.json",
+    "quiz": "data/cell-basics-quiz.json",
+    "pdf": "pdfs/cell-basics.pdf",
+    "pdfName": "[세생1차시] 생명의 기본 단위 세포.pdf",
+    "count": 35
+  },
+  {
     "id": "model-organisms",
     "chapter": "1차시",
     "title": "모델생물체 비교",
@@ -8,5 +18,15 @@
     "pdf": "pdfs/model-organisms.pdf",
     "pdfName": "[세생1차시] 모델생물체 비교(시험범위).pdf",
     "count": 7
+  },
+  {
+    "id": "chem-basics",
+    "chapter": "2차시",
+    "title": "세포생물학을 위한 화학 기초",
+    "file": "data/chem-basics.json",
+    "quiz": "data/chem-basics-quiz.json",
+    "pdf": "pdfs/chem-basics.pdf",
+    "pdfName": "[세생2차시] 세포의 화학적 구성 ① 인트로 세포생물학을 위한 화학기초.pdf",
+    "count": 35
   }
 ]
