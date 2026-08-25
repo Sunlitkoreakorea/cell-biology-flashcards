@@ -1,0 +1,131 @@
+{
+  "deckId": "model-organisms",
+  "title": "모델생물체 비교",
+  "source": "[세생1차시] 모델생물체 비교(시험범위).pdf",
+  "organisms": [
+    {
+      "id": "ecoli",
+      "koreanName": "대장균",
+      "scientificName": "Escherichia coli",
+      "taxon": "원핵생물 · 세균",
+      "cycle": "20분마다 분열",
+      "features": ["배양 극히 용이", "형질전환 쉬움"],
+      "keyUses": "분자생물학의 기초 도구. 유전자 발현, DNA 복제, 재조합 단백질 생산, 합성생물학의 표준 숙주",
+      "studies": [
+        "Lederberg & Tatum의 세균 접합(conjugation) 발견",
+        "Jacob & Monod의 오페론 모델(lac operon) 규명",
+        "재조합 인슐린 생산(1982, 최초의 유전공학 의약품)",
+        "CRISPR-Cas9 시스템의 최초 규명(세균 면역계 연구)"
+      ],
+      "special": null
+    },
+    {
+      "id": "yeast",
+      "koreanName": "효모",
+      "scientificName": "Saccharomyces cerevisiae",
+      "taxon": "진핵 단세포 · 균류",
+      "cycle": "세대주기 약 90분",
+      "features": ["출아법 분열", "반수체/이배체 모두 배양 가능", "동식물과 가까운 유연관계"],
+      "keyUses": "최초로 전체 유전체가 해독된 진핵생물(1996). 세포주기, 노화, 단백질 수송 연구의 표준 모델",
+      "studies": [
+        "Hartwell의 세포주기 조절유전자(CDC) 발견 (2001 노벨상)",
+        "Rothman·Schekman의 소포 수송 연구 (2013 노벨상)",
+        "효모 단백질잡종법(yeast two-hybrid system) 개발",
+        "텔로미어·노화 관련 유전자 연구"
+      ],
+      "special": null
+    },
+    {
+      "id": "arabidopsis",
+      "koreanName": "애기장대",
+      "scientificName": "Arabidopsis thaliana",
+      "taxon": "식물 · 십자화과",
+      "cycle": "생활사 약 6주로 짧음",
+      "features": ["자가수분", "종자 다량 생산", "실내 대량 배양 용이", "농작물들과 유전적 유사"],
+      "keyUses": "식물발생학·생리학의 표준 모델. 형질전환(아그로박테리움 매개) 용이",
+      "studies": [
+        "꽃 발생의 ABC 모델 규명",
+        "광주기성·개화시기 조절 유전자(FT, CO) 발견",
+        "옥신 신호전달 경로 연구",
+        "T-DNA 삽입 돌연변이체 라이브러리 구축"
+      ],
+      "special": [
+        "최초로 완전 해독된 식물 유전체(2000)",
+        "T-DNA 삽입 돌연변이체 라이브러리 보유 — 대규모 돌연변이 스크리닝에 유리",
+        "아그로박테리움 매개 형질전환이 특히 용이"
+      ]
+    },
+    {
+      "id": "drosophila",
+      "koreanName": "노랑초파리",
+      "scientificName": "Drosophila melanogaster",
+      "taxon": "곤충 · 무척추동물",
+      "cycle": "세대주기 약 10일",
+      "features": ["다수 자손", "침샘 다사염색체 관찰 가능", "발생 관여 유전자들이 사람과 유연관계 가까움"],
+      "keyUses": "고전 유전학의 기반. 발생학·신경생물학·행동유전학의 핵심 모델",
+      "studies": [
+        "Morgan의 반성유전 및 염색체 지도 작성 (1933 노벨상)",
+        "Nüsslein-Volhard & Wieschaus의 배아 발생 조절유전자(호메오박스) 발견 (1995 노벨상)",
+        "생체시계(circadian rhythm) 유전자 규명 (2017 노벨상)",
+        "선천면역 Toll 경로 발견"
+      ],
+      "special": null
+    },
+    {
+      "id": "celegans",
+      "koreanName": "예쁜꼬마선충",
+      "scientificName": "Caenorhabditis elegans",
+      "taxon": "선형동물 · 무척추동물",
+      "cycle": "세대주기 약 3일",
+      "features": ["세포 계보 전체 규명(959개 체세포) — 동물세포에서 흔치 않은 규칙성", "많은 수의 돌연변이체 확보", "사람 유전자와 70% 유사도"],
+      "keyUses": "세포 분화·예정세포사(apoptosis)·노화·RNA 간섭 연구의 표준",
+      "studies": [
+        "Brenner·Horvitz·Sulston의 기관 발생·예정세포사 유전조절 규명 (2002 노벨상)",
+        "Fire·Mello의 RNA 간섭(RNAi) 현상 발견 (2006 노벨상)",
+        "GFP(녹색형광단백질) 응용 연구 확대",
+        "노화 관련 daf-2/insulin 신호경로 규명"
+      ],
+      "special": [
+        "세포 계보(cell lineage)가 전체 개체(959개 체세포)에서 완전히 규명됨 — 동물세포에서는 매우 드문 규칙성",
+        "최초로 전체 신경계 커넥톰(connectome)이 완성된 생물",
+        "사람 유전자와 약 70% 유사도"
+      ]
+    },
+    {
+      "id": "zebrafish",
+      "koreanName": "어류(제브라피시)",
+      "scientificName": "Danio rerio",
+      "taxon": "척추동물 · 경골어류",
+      "cycle": "세대주기 약 3개월",
+      "features": ["체외수정", "배아가 투명하여 발생과정 실시간 관찰 가능"],
+      "keyUses": "척추동물 발생학·재생의학·질병모델. 대규모 화학적/유전적 스크리닝에 적합",
+      "studies": [
+        "Nüsslein-Volhard 팀의 대규모 돌연변이 스크리닝으로 척추동물 발생유전자 규명",
+        "심장·지느러미 재생 메커니즘 연구",
+        "형광 단백질 이용 혈관 형성(angiogenesis) 실시간 이미징",
+        "인간 질병(암, 심장병) 모델 구축"
+      ],
+      "special": null
+    },
+    {
+      "id": "mouse",
+      "koreanName": "생쥐",
+      "scientificName": "Mus musculus",
+      "taxon": "척추동물 · 포유류",
+      "cycle": "세대주기 약 8~10주",
+      "features": ["인간과 생리·유전적으로 가장 유사", "사람의 건강과 질병 관여 유전자 연구에 사용"],
+      "keyUses": "포유류 생리·면역·행동·질환 연구의 표준. 유전자 적중(knockout) 기술 확립",
+      "studies": [
+        "Capecchi·Evans·Smithies의 배아줄기세포 이용 유전자 적중 기술 개발 (2007 노벨상)",
+        "면역계 항체 다양성(V(D)J 재조합) 규명",
+        "형질전환 마우스를 이용한 암 억제유전자(p53 등) 기능 연구",
+        "CRISPR 기반 질환 모델 마우스 제작"
+      ],
+      "special": [
+        "인간과 생리·유전적으로 가장 유사한 모델생물체 — 인간 질환 모델의 표준",
+        "배아줄기세포 기반 유전자 적중(knockout) 기술이 이 생물체에서 확립됨",
+        "면역계 항체 다양성(V(D)J 재조합) 연구의 표준 모델"
+      ]
+    }
+  ]
+}

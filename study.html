@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>세포생물학 암기</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="study">
+  <div class="wrap">
+    <a class="back-link" href="index.html">← 전체 목록</a>
+    <header class="site">
+      <div>
+        <h1 id="deckTitle">덱 불러오는 중…</h1>
+        <div class="subtitle" id="deckSubtitle"></div>
+      </div>
+    </header>
+
+    <div class="mode-tabs">
+      <button data-mode="cards" class="active">카드 학습</button>
+      <button data-mode="match">학명 매칭 게임</button>
+      <button data-mode="table">전체 표 보기</button>
+    </div>
+
+    <!-- Flashcard panel -->
+    <section id="panel-cards" class="panel active">
+      <div class="card-toolbar">
+        <div class="card-progress" id="cardProgress"></div>
+        <div class="toolbar-buttons">
+          <button class="chip" id="btnDirection">방향: 이름→학명</button>
+          <button class="chip" id="btnShuffle">섞기</button>
+        </div>
+      </div>
+      <div class="flash-scene">
+        <div class="flashcard" id="flashcard">
+          <div class="flash-face front" id="flashFront"></div>
+          <div class="flash-face back" id="flashBack"></div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="secondary" id="btnPrev">← 이전</button>
+        <button class="primary" id="btnNext">다음 →</button>
+      </div>
+    </section>
+
+    <!-- Matching game panel -->
+    <section id="panel-match" class="panel">
+      <div class="match-toolbar">
+        <div class="match-stats" id="matchStats"></div>
+        <button class="chip" id="btnMatchRestart">다시 시작</button>
+      </div>
+      <div id="matchArea"></div>
+    </section>
+
+    <!-- Table panel -->
+    <section id="panel-table" class="panel">
+      <div class="table-scroll">
+        <table class="ref-table" id="refTable"></table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
