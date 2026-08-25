@@ -9,7 +9,10 @@
       "aka": "Cell diversity",
       "category": "세포 개론",
       "summary": "세포는 크기·모양·화학물질 구성이 다양하지만, 그 차이는 세포가 맡은 역할의 차이에서 비롯된다.",
-      "details": ["신경세포처럼 매우 길고 복잡하게 분지한 세포부터 단순한 세포까지 다양", "모양과 크기의 차이는 곧 기능의 차이를 반영"],
+      "details": [
+        "신경세포처럼 매우 길고 복잡하게 분지한 세포부터 단순한 세포까지 다양",
+        "모양과 크기의 차이는 곧 기능의 차이를 반영"
+      ],
       "keyPoint": "세포 형태의 다양성 = 기능적 특수화의 결과",
       "special": null
     },
@@ -19,7 +22,11 @@
       "aka": "Unity of cells",
       "category": "세포 개론",
       "summary": "살아있는 모든 세포는 근본적으로 유사한 화학 성분과 내부 구조를 공유한다.",
-      "details": ["동일한 분자 기구(예: 리보솜) 공유", "동일 종류 화학반응에 동일 종류 물질 사용", "유전정보: 동일한 화학적 암호, 동일한 화학적 골격, 동일한 방식으로 복제"],
+      "details": [
+        "동일한 분자 기구(예: 리보솜) 공유",
+        "동일 종류 화학반응에 동일 종류 물질 사용",
+        "유전정보: 동일한 화학적 암호, 동일한 화학적 골격, 동일한 방식으로 복제"
+      ],
       "keyPoint": "세포의 다양성 속에서도 근본적 단일성(unity)이 존재함을 보여줌",
       "special": null
     },
@@ -29,7 +36,10 @@
       "aka": "Central Dogma",
       "category": "세포 개론",
       "summary": "DNA → (전사) → RNA → (번역) → 단백질로 이어지는 유전정보 흐름",
-      "details": ["DNA 뉴클레오타이드 서열이 RNA로 전사됨", "RNA가 아미노산 서열(단백질)로 번역됨"],
+      "details": [
+        "DNA 뉴클레오타이드 서열이 RNA로 전사됨",
+        "RNA가 아미노산 서열(단백질)로 번역됨"
+      ],
       "keyPoint": "생명의 기초가 되는 정보 흐름의 방향을 규정",
       "special": null
     },
@@ -39,7 +49,11 @@
       "aka": "Conformation",
       "category": "세포 개론",
       "summary": "단백질 분자가 갖는 3차원적 형태",
-      "details": ["폴리펩타이드 상태에서는 기능이 거의 없음", "접혀야만(비공유결합으로) 기능이 나타남", "접히면서 특정 포켓(pocket)이 생겨 국소적 상호작용 가능"],
+      "details": [
+        "폴리펩타이드 상태에서는 기능이 거의 없음",
+        "접혀야만(비공유결합으로) 기능이 나타남",
+        "접히면서 특정 포켓(pocket)이 생겨 국소적 상호작용 가능"
+      ],
       "keyPoint": "구조가 곧 기능을 결정 — conformational change가 단백질 기능 조절의 핵심",
       "special": null
     },
@@ -49,9 +63,14 @@
       "aka": "Emergence",
       "category": "세포생물학 핵심개념",
       "summary": "단위체(monomer)가 모여 복합체(polymer)가 될 때, 각 부분에는 없던 새로운 성질이 나타나는 현상",
-      "details": ["예: 아미노산(단위체)→단백질(중합체), 뉴클레오타이드→핵산, 단당류→다당류", "단백질이 접혀 입체구조를 이루는 것도 창발성의 예"],
+      "details": [
+        "예: 아미노산(단위체)→단백질(중합체), 뉴클레오타이드→핵산, 단당류→다당류",
+        "단백질이 접혀 입체구조를 이루는 것도 창발성의 예"
+      ],
       "keyPoint": "세포생물학을 이해하는 핵심 개념 중 하나 — 부분의 합 이상의 성질이 나타남",
-      "special": ["수업에서 강조한 세포생물학 5대 핵심개념 중 하나"]
+      "special": [
+        "수업에서 강조한 세포생물학 5대 핵심개념 중 하나"
+      ]
     },
     {
       "id": "compartmentalization",
@@ -59,9 +78,15 @@
       "aka": "Compartmentalization",
       "category": "세포생물학 핵심개념",
       "summary": "막에 의해 세포 내부에 '안'과 '밖'이 구분된 구획이 생기는 것",
-      "details": ["장점: 효율성·전문성·체계성(각 구획이 특정 기능에 특화)", "장점: 특정 물질(예: Ca2+)을 구획에 저장했다가 방출 → 퍼텐셜 에너지 형성", "단점: 구획 간 소통이 어려워짐 → 소낭 수송(단백질 합성·분비 경로)으로 극복"],
+      "details": [
+        "장점: 효율성·전문성·체계성(각 구획이 특정 기능에 특화)",
+        "장점: 특정 물질(예: Ca2+)을 구획에 저장했다가 방출 → 퍼텐셜 에너지 형성",
+        "단점: 구획 간 소통이 어려워짐 → 소낭 수송(단백질 합성·분비 경로)으로 극복"
+      ],
       "keyPoint": "세포소기관이 막으로 나뉘어 있는 이유를 설명하는 핵심 개념",
-      "special": ["수업에서 강조한 세포생물학 5대 핵심개념 중 하나"]
+      "special": [
+        "수업에서 강조한 세포생물학 5대 핵심개념 중 하나"
+      ]
     },
     {
       "id": "orientation",
@@ -69,9 +94,15 @@
       "aka": "Orientation",
       "category": "세포생물학 핵심개념",
       "summary": "세포 내 여러 구조와 과정이 한쪽 방향을 갖는 성질",
-      "details": ["DNA→RNA→단백질(중심원리)은 한 방향으로 진행", "폴리펩타이드의 N말단(아미노기 쪽)과 C말단(카르복실기 쪽)", "골지체: 시스면으로 들어가 트랜스면으로 나감(골지체 성숙설)"],
+      "details": [
+        "DNA→RNA→단백질(중심원리)은 한 방향으로 진행",
+        "폴리펩타이드의 N말단(아미노기 쪽)과 C말단(카르복실기 쪽)",
+        "골지체: 시스면으로 들어가 트랜스면으로 나감(골지체 성숙설)"
+      ],
       "keyPoint": "세포 내 물질 이동과 정보 흐름에 일정한 방향이 있음을 설명",
-      "special": ["수업에서 강조한 세포생물학 5대 핵심개념 중 하나"]
+      "special": [
+        "수업에서 강조한 세포생물학 5대 핵심개념 중 하나"
+      ]
     },
     {
       "id": "self-replicating",
@@ -79,7 +110,11 @@
       "aka": "Self-replicating catalytic set",
       "category": "세포 개론",
       "summary": "살아있는 세포는 폴리뉴클레오타이드(DNA, RNA)와 단백질의 되먹임 고리로 이루어진 자기복제 시스템이다",
-      "details": ["DNA/RNA: 서열정보를 단백질에 전달하고 자신을 복제", "단백질(효소): 영양분 이화, 세포 구성성분 동화, 에너지 생성에 관여하며 DNA/RNA 합성에 필요한 효소도 제공", "이 되먹임 고리 덕분에 살아있는 세포만이 자기복제 가능"],
+      "details": [
+        "DNA/RNA: 서열정보를 단백질에 전달하고 자신을 복제",
+        "단백질(효소): 영양분 이화, 세포 구성성분 동화, 에너지 생성에 관여하며 DNA/RNA 합성에 필요한 효소도 제공",
+        "이 되먹임 고리 덕분에 살아있는 세포만이 자기복제 가능"
+      ],
       "keyPoint": "생명체의 자가생식 행동의 화학적 기초",
       "special": null
     },
@@ -89,7 +124,11 @@
       "aka": "Mutation & Evolution",
       "category": "세포 개론",
       "summary": "DNA 뉴클레오타이드 서열 변화(돌연변이)가 자연선택을 거치며 생물의 다양성을 만든다",
-      "details": ["돌연변이의 3가지 결과: (1) 생존에 불리(도태) (2) 이점(적응) (3) 중립적(동등)", "유성생식: 두 세포의 DNA가 섞이고 재조합되어 다음 세대로 재분배", "현존하는 모든 생물은 약 35억~38억 년 전 하나의 공통 조상으로부터 유래"],
+      "details": [
+        "돌연변이의 3가지 결과: (1) 생존에 불리(도태) (2) 이점(적응) (3) 중립적(동등)",
+        "유성생식: 두 세포의 DNA가 섞이고 재조합되어 다음 세대로 재분배",
+        "현존하는 모든 생물은 약 35억~38억 년 전 하나의 공통 조상으로부터 유래"
+      ],
       "keyPoint": "돌연변이+자연선택 → 진화, 세포 단일성의 진화적 근거",
       "special": null
     },
@@ -99,7 +138,9 @@
       "aka": "Wobble",
       "category": "세포 개론",
       "summary": "코돈의 세 번째 염기가 바뀌어도 같은 아미노산을 지정하는 경우가 있는 현상",
-      "details": ["동일한 아미노산이 지정되면 단백질이 똑같이 접히므로 생존·번식에 영향을 미치지 않는 중립적 돌연변이의 예"],
+      "details": [
+        "동일한 아미노산이 지정되면 단백질이 똑같이 접히므로 생존·번식에 영향을 미치지 않는 중립적 돌연변이의 예"
+      ],
       "keyPoint": "돌연변이가 항상 형질을 바꾸는 것은 아님을 보여주는 예",
       "special": null
     },
@@ -109,7 +150,11 @@
       "aka": "Genome, Differentiation, Expression",
       "category": "세포 개론",
       "summary": "유전자는 세포의 형태·기능·행동을 지시한다",
-      "details": ["유전체(genome): 한 생물체 DNA에 포함된 뉴클레오타이드 서열의 총체(유전 설계도)", "세포의 분화(differentiation): 미분화 세포가 분열·성장하여 특정 기능·형태를 얻는 과정", "유전자의 발현(express): DNA의 유전정보가 RNA와 단백질로 만들어져 겉으로 드러나는 과정"],
+      "details": [
+        "유전체(genome): 한 생물체 DNA에 포함된 뉴클레오타이드 서열의 총체(유전 설계도)",
+        "세포의 분화(differentiation): 미분화 세포가 분열·성장하여 특정 기능·형태를 얻는 과정",
+        "유전자의 발현(express): DNA의 유전정보가 RNA와 단백질로 만들어져 겉으로 드러나는 과정"
+      ],
       "keyPoint": "모든 세포는 같은 유전체를 갖지만 선택적 유전자 발현으로 서로 다른 역할을 수행",
       "special": null
     },
@@ -119,7 +164,15 @@
       "aka": "Characteristics of Life",
       "category": "세포 개론",
       "summary": "생명은 정의하기 어렵지만, 교재에서 제시하는 7가지 특징으로 설명할 수 있다",
-      "details": ["① 무생물보다 정교한 구조", "② 항상성(비교적 일정한 내부 환경 유지)", "③ 생식 가능", "④ 간단한 미분화 개체로부터 출발해 성장·발생 과정을 가짐", "⑤ 환경으로부터 에너지·물질을 획득하고 변경 가능", "⑥ 외부 자극에 반응 가능", "⑦ 외부 환경에 적응 가능"],
+      "details": [
+        "① 무생물보다 정교한 구조",
+        "② 항상성(비교적 일정한 내부 환경 유지)",
+        "③ 생식 가능",
+        "④ 간단한 미분화 개체로부터 출발해 성장·발생 과정을 가짐",
+        "⑤ 환경으로부터 에너지·물질을 획득하고 변경 가능",
+        "⑥ 외부 자극에 반응 가능",
+        "⑦ 외부 환경에 적응 가능"
+      ],
       "keyPoint": "이 7가지 특징을 기준으로 어떤 대상이 생명체인지 아닌지 평가할 수 있다",
       "special": null
     },
@@ -129,7 +182,10 @@
       "aka": "Is a virus alive?",
       "category": "세포 개론",
       "summary": "바이러스는 숙주세포 없이는 자기복제를 할 수 없으므로 통상 '살아있지 않다'고 판단한다",
-      "details": ["살아있는 세포만이 자기복제가 가능하다는 기준에 따름", "바이러스는 숙주세포의 기구를 빌려야만 복제 가능"],
+      "details": [
+        "살아있는 세포만이 자기복제가 가능하다는 기준에 따름",
+        "바이러스는 숙주세포의 기구를 빌려야만 복제 가능"
+      ],
       "keyPoint": "자기복제 능력 = 생명 여부를 가르는 핵심 기준 중 하나",
       "special": null
     },
@@ -139,9 +195,15 @@
       "aka": "Hooke & Leeuwenhoek",
       "category": "현미경 역사",
       "summary": "후크(1665)는 코르크를 관찰해 '세포(cell)'라는 용어를 고안했고, 레벤후크(1674)는 최초로 살아있는 세포(원생동물, 이후 박테리아)를 관찰했다",
-      "details": ["후크: 코르크의 세포벽만 관찰(죽은 세포), 'cell'=작은 방이라는 뜻에서 유래", "레벤후크: 원생동물 발견, 9년 후 최초로 박테리아 관찰"],
+      "details": [
+        "후크: 코르크의 세포벽만 관찰(죽은 세포), 'cell'=작은 방이라는 뜻에서 유래",
+        "레벤후크: 원생동물 발견, 9년 후 최초로 박테리아 관찰"
+      ],
       "keyPoint": "광학현미경의 발명이 세포의 발견으로 이어진 시작점",
-      "special": ["후크가 본 것은 살아있는 세포가 아니라 죽은 코르크의 세포벽이었다는 점 주의"]
+      "special": [
+        "후크가 본 것은 살아있는 세포가 아니라 죽은 코르크의 세포벽이었다는 점 주의"
+      ],
+      "image": "images/cell-basics/history-timeline.jpg"
     },
     {
       "id": "cell-theory",
@@ -149,9 +211,15 @@
       "aka": "Cell Theory",
       "category": "현미경 역사",
       "summary": "슐라이덴(1838, 식물세포)과 슈반(1839, 동물세포)이 세포학설을 제창했다",
-      "details": ["세포학설: '세포는 모든 살아있는 조직의 기본 구성단위이며, 세포들은 이미 존재하던 세포가 분열하여 생겨난다'", "자연발생설(생물이 무생물에서 저절로 생긴다는 설)과 대립되는 개념"],
+      "details": [
+        "세포학설: '세포는 모든 살아있는 조직의 기본 구성단위이며, 세포들은 이미 존재하던 세포가 분열하여 생겨난다'",
+        "자연발생설(생물이 무생물에서 저절로 생긴다는 설)과 대립되는 개념"
+      ],
       "keyPoint": "근대 세포생물학의 출발점이 된 핵심 이론",
-      "special": ["선생님이 '변별력' 문제로 낼 수 있다고 직접 언급한 영역 — 정확히 암기 필요"]
+      "special": [
+        "선생님이 '변별력' 문제로 낼 수 있다고 직접 언급한 영역 — 정확히 암기 필요"
+      ],
+      "image": "images/cell-basics/history-timeline.jpg"
     },
     {
       "id": "pasteur",
@@ -159,9 +227,14 @@
       "aka": "Pasteur's Swan-neck Flask",
       "category": "현미경 역사",
       "summary": "파스퇴르(1860년대)는 백조목 플라스크 실험으로 생물속생설을 지지하고 세포학설을 증명했다",
-      "details": ["가열된 육즙을 백조목 모양 관에 넣으면 외부 미생물 유입이 차단되어 생물이 발생하지 않음", "관을 깨뜨려 외부 공기가 통하게 하면 생물이 발생 → 외부에서 세포가 유입되었을 때만 생물이 생김을 증명"],
+      "details": [
+        "가열된 육즙을 백조목 모양 관에 넣으면 외부 미생물 유입이 차단되어 생물이 발생하지 않음",
+        "관을 깨뜨려 외부 공기가 통하게 하면 생물이 발생 → 외부에서 세포가 유입되었을 때만 생물이 생김을 증명"
+      ],
       "keyPoint": "자연발생설을 반박하고 생물속생설(생물은 항상 생물에서 나타난다)을 확립",
-      "special": ["'변별력' 문제 출제 가능 영역"]
+      "special": [
+        "'변별력' 문제 출제 가능 영역"
+      ]
     },
     {
       "id": "darwin",
@@ -169,9 +242,13 @@
       "aka": "Darwin's Theory of Evolution",
       "category": "현미경 역사",
       "summary": "다윈(1859)은 무작위적 변이와 자연선택이 공통 조상을 가진 유기체들 사이에서 다양성을 만들어낸다고 주장했다",
-      "details": ["세포학설과 연계: 모든 생물이 공통 조상에서 유래했다는 결론과 맞닿음"],
+      "details": [
+        "세포학설과 연계: 모든 생물이 공통 조상에서 유래했다는 결론과 맞닿음"
+      ],
       "keyPoint": "세포학설·생물속생설과 함께 근대 생물학의 토대를 이루는 이론",
-      "special": ["'변별력' 문제 출제 가능 영역"]
+      "special": [
+        "'변별력' 문제 출제 가능 영역"
+      ]
     },
     {
       "id": "light-microscope",
@@ -179,9 +256,14 @@
       "aka": "Light Microscope",
       "category": "현미경-광학",
       "summary": "대물렌즈와 접안렌즈로 가시광선을 굴절시켜 확대된 상을 얻는 현미경",
-      "details": ["관찰 대상: 세포의 모양, 핵, 염색체, 엽록체, 미토콘드리아 등", "최대 약 1,000배까지 확대 가능", "해상력 한계 0.2μm(200nm) — 렌즈의 문제가 아니라 빛의 파동성 때문"],
+      "details": [
+        "관찰 대상: 세포의 모양, 핵, 염색체, 엽록체, 미토콘드리아 등",
+        "최대 약 1,000배까지 확대 가능",
+        "해상력 한계 0.2μm(200nm) — 렌즈의 문제가 아니라 빛의 파동성 때문"
+      ],
       "keyPoint": "관찰 3요건: 빛이 표본에 초점 맞춰짐, 빛이 통과하도록 표본 준비, 눈에 상이 맺히도록 렌즈 조절",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/light-microscope.jpg"
     },
     {
       "id": "brightfield",
@@ -189,9 +271,13 @@
       "aka": "Bright-field microscope",
       "category": "현미경-광학",
       "summary": "시료에 빛을 직접 비추어 투과·반사된 빛 전체를 관찰하는 가장 널리 쓰이는 광학현미경",
-      "details": ["밝은 배경에 어두운 샘플이 나타남", "충분한 대비가 있는(염색 가능한) 얇고 반투명한 표본에 효과적"],
+      "details": [
+        "밝은 배경에 어두운 샘플이 나타남",
+        "충분한 대비가 있는(염색 가능한) 얇고 반투명한 표본에 효과적"
+      ],
       "keyPoint": "한계: 염색을 위한 고정(fixation)이 필수 → 살아있는 샘플 관찰 불가",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/brightfield.jpg"
     },
     {
       "id": "phase-contrast",
@@ -199,9 +285,13 @@
       "aka": "Phase-contrast microscope",
       "category": "현미경-광학",
       "summary": "빛이 투명한 시료를 통과할 때 생기는 미세한 위상(속도) 차이를 명암 차이로 변환하는 현미경",
-      "details": ["염색하지 않은 살아있는 세포·미생물을 뚜렷하게 관찰 가능", "동적 과정 모니터링에 유용"],
+      "details": [
+        "염색하지 않은 살아있는 세포·미생물을 뚜렷하게 관찰 가능",
+        "동적 과정 모니터링에 유용"
+      ],
       "keyPoint": "한계: 구조물 가장자리에 후광 효과(halo artifact) 발생, 특수 렌즈로 고비용",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/phase-contrast.jpg"
     },
     {
       "id": "dic",
@@ -209,9 +299,13 @@
       "aka": "Differential Interference Contrast",
       "category": "현미경-광학",
       "summary": "편광 필터 2개로 빛을 두 갈래로 나누어 시료를 통과시킨 뒤 합쳐 생기는 광로차(시간차)를 명암으로 변환",
-      "details": ["살아있는 세포·배아·미생물 등 염색되지 않은 투명 표본에 적합", "후광 효과(halo)가 없어 위상차현미경보다 해상도가 높음"],
+      "details": [
+        "살아있는 세포·배아·미생물 등 염색되지 않은 투명 표본에 적합",
+        "후광 효과(halo)가 없어 위상차현미경보다 해상도가 높음"
+      ],
       "keyPoint": "한계: 조직 절편처럼 두껍거나 색소 침착이 심한 불투명 표본에는 효과 저하",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/dic.jpg"
     },
     {
       "id": "fluorescence",
@@ -219,9 +313,13 @@
       "aka": "Fluorescence microscope",
       "category": "현미경-광학",
       "summary": "형광염색약이나 형광 항체로 세포 내 특정 분자의 위치를 표지해 관찰하는 현미경",
-      "details": ["원리: 항원-항체 반응의 특이성 이용", "면역형광염색, 유전자 발현 패턴 연구(하이브리디제이션), 세포 구조·역학 이미징에 응용"],
+      "details": [
+        "원리: 항원-항체 반응의 특이성 이용",
+        "면역형광염색, 유전자 발현 패턴 연구(하이브리디제이션), 세포 구조·역학 이미징에 응용"
+      ],
       "keyPoint": "한계: 초점 밖 빛이 배경 노이즈를 만들고, 장시간 노출 시 광표백(photobleaching)으로 샘플 손상",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/fluorescence.jpg"
     },
     {
       "id": "confocal",
@@ -229,9 +327,12 @@
       "aka": "Confocal microscope",
       "category": "현미경-광학",
       "summary": "레이저로 초점이 맞은 단면의 형광만 골라내어 관찰하고, 여러 단면을 합쳐 3D 이미지를 재구성하는 형광현미경",
-      "details": ["조직이나 배아처럼 두꺼운 표본의 광학적 단면화(optical sectioning)가 가능"],
+      "details": [
+        "조직이나 배아처럼 두꺼운 표본의 광학적 단면화(optical sectioning)가 가능"
+      ],
       "keyPoint": "한계: 포인트 스캐닝 방식이라 속도가 느리고, 레이저에 의한 형광 손상(광표백) 발생 가능",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/confocal.jpg"
     },
     {
       "id": "super-resolution",
@@ -239,9 +340,12 @@
       "aka": "Super-resolution fluorescence microscope",
       "category": "현미경-광학",
       "summary": "여러 분자의 위치 정보를 결합해 광학현미경의 회절 한계(약 200nm)를 넘어 약 20nm까지 분해능을 높인 현미경",
-      "details": ["일반 형광현미경·광학현미경으로는 구분할 수 없는 작은 생물학적 분자도 관찰 가능(1990~2000년대 개발)"],
+      "details": [
+        "일반 형광현미경·광학현미경으로는 구분할 수 없는 작은 생물학적 분자도 관찰 가능(1990~2000년대 개발)"
+      ],
       "keyPoint": "이 교재에서는 '초해상능'으로 지칭(다른 교재는 '고해상능'이라고도 함)",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/super-resolution.jpg"
     },
     {
       "id": "sem",
@@ -249,9 +353,13 @@
       "aka": "Scanning Electron Microscope",
       "category": "현미경-전자",
       "summary": "금속으로 코팅한 시료 표면에 전자선을 쏘아 반사된 전자를 검출해 입체 영상을 얻는 전자현미경",
-      "details": ["세포의 외부 형태와 표면 구조 연구에 유용", "해상력 약 3~20nm"],
+      "details": [
+        "세포의 외부 형태와 표면 구조 연구에 유용",
+        "해상력 약 3~20nm"
+      ],
       "keyPoint": "S = Surface(표면) — TEM과 짝지어 기억",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/sem.jpg"
     },
     {
       "id": "tem",
@@ -259,9 +367,13 @@
       "aka": "Transmission Electron Microscope",
       "category": "현미경-전자",
       "summary": "얇게 자른 시료에 전자선을 투과시켜 단면 영상을 얻는 전자현미경",
-      "details": ["우라늄염·납으로 염색해 대조(contrast)를 얻음", "생물 표본을 최대 100만 배까지 확대, 약 1nm 해상력"],
+      "details": [
+        "우라늄염·납으로 염색해 대조(contrast)를 얻음",
+        "생물 표본을 최대 100만 배까지 확대, 약 1nm 해상력"
+      ],
       "keyPoint": "세포 내부의 미세구조 관찰에 유용 — SEM(표면)과 대비. 교과서의 컬러 TEM 사진은 실제 색이 아니라 흑백 사진에 인위적으로 채색한 것",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/tem.jpg"
     },
     {
       "id": "nucleus",
@@ -269,9 +381,12 @@
       "aka": "Nucleus",
       "category": "진핵세포",
       "summary": "진핵세포 DNA의 대부분을 포함하는, 세포의 유전정보 저장고",
-      "details": ["핵막으로 둘러싸여 있음"],
+      "details": [
+        "핵막으로 둘러싸여 있음"
+      ],
       "keyPoint": "세포 분열 시 DNA가 응축되어 염색체로 관찰 가능해짐(광학현미경으로 식별 가능)",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/nucleus.jpg"
     },
     {
       "id": "mitochondria",
@@ -279,9 +394,13 @@
       "aka": "Mitochondria",
       "category": "진핵세포",
       "summary": "음식물로부터 필요한 에너지를 생산하는 세포소기관",
-      "details": ["외막과 내막의 이중막 구조", "내막이 심하게 주름 잡혀 있어 넓은 표면적 확보"],
+      "details": [
+        "외막과 내막의 이중막 구조",
+        "내막이 심하게 주름 잡혀 있어 넓은 표면적 확보"
+      ],
       "keyPoint": "모양과 크기가 매우 다양하며, 가지가 뻗어 연결된 네트워크를 이루기도 함",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/mitochondria.jpg"
     },
     {
       "id": "chloroplast",
@@ -289,9 +408,12 @@
       "aka": "Chloroplast",
       "category": "진핵세포",
       "summary": "햇빛으로부터 에너지를 얻는 식물세포의 소기관(광합성)",
-      "details": ["외막과 내막을 가지며, 빛에너지를 흡수하는 엽록소 분자를 포함한 주름진 내막 구조"],
+      "details": [
+        "외막과 내막을 가지며, 빛에너지를 흡수하는 엽록소 분자를 포함한 주름진 내막 구조"
+      ],
       "keyPoint": "식물세포에서만 발견됨(동물세포에는 없음)",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/chloroplast.jpg"
     },
     {
       "id": "endosymbiosis",
@@ -299,9 +421,13 @@
       "aka": "Endosymbiotic Theory",
       "category": "진핵세포",
       "summary": "미토콘드리아와 엽록체가 독립생활을 하던 원핵생물이 숙주세포에 유입되어 공생하게 된 것에서 기원했다는 이론",
-      "details": ["미토콘드리아: 초기 혐기성 진핵세포에 호기성 박테리아가 유입되어 공생 → 이중막은 유입된 박테리아의 외막+원형질막에서 유래", "엽록체: 미토콘드리아를 이미 가진 초기 진핵세포에 광합성 가능 박테리아가 유입되어 유래"],
+      "details": [
+        "미토콘드리아: 초기 혐기성 진핵세포에 호기성 박테리아가 유입되어 공생 → 이중막은 유입된 박테리아의 외막+원형질막에서 유래",
+        "엽록체: 미토콘드리아를 이미 가진 초기 진핵세포에 광합성 가능 박테리아가 유입되어 유래"
+      ],
       "keyPoint": "미토콘드리아는 식물·동물·곰팡이에서 모두 발견되므로, 계통이 나뉘기(약 15억년 전) 이전에 이미 획득된 것으로 추정",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/endosymbiosis.jpg"
     },
     {
       "id": "endomembrane",
@@ -309,9 +435,14 @@
       "aka": "Endomembrane system",
       "category": "진핵세포",
       "summary": "막으로 연결된 세포소기관들이 서로 협력해 물질을 생산·운반하는 시스템",
-      "details": ["소포체(ER): 조면소포체(rough ER, 리보솜이 붙어 단백질 합성) vs 활면소포체(smooth ER, 리보솜 없음)", "골지체: 막으로 둘러싸인 편평한 원판(소낭)을 쌓아 놓은 모양", "세포내도입(endocytosis)과 세포외배출(exocytosis)으로 세포 안팎 물질 교환(엔도솜 경유)"],
+      "details": [
+        "소포체(ER): 조면소포체(rough ER, 리보솜이 붙어 단백질 합성) vs 활면소포체(smooth ER, 리보솜 없음)",
+        "골지체: 막으로 둘러싸인 편평한 원판(소낭)을 쌓아 놓은 모양",
+        "세포내도입(endocytosis)과 세포외배출(exocytosis)으로 세포 안팎 물질 교환(엔도솜 경유)"
+      ],
       "keyPoint": "소포체에서 만들어진 단백질이 골지체를 거쳐 목적지로 운반되는 세포내 물류 시스템",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/endomembrane.jpg"
     },
     {
       "id": "cytosol",
@@ -319,7 +450,9 @@
       "aka": "Cytosol",
       "category": "진핵세포",
       "summary": "세포소기관을 제외한 세포질 내 나머지 부분으로, 크고 작은 여러 생체분자가 농축된 수성 젤",
-      "details": ["RNA, 단백질, 리보솜 등이 매우 빽빽하게 채워져 있음"],
+      "details": [
+        "RNA, 단백질, 리보솜 등이 매우 빽빽하게 채워져 있음"
+      ],
       "keyPoint": "세포 내부가 텅 빈 공간이 아니라 분자로 매우 혼잡한 환경임을 보여줌",
       "special": null
     },
@@ -329,9 +462,14 @@
       "aka": "Cytoskeleton",
       "category": "진핵세포",
       "summary": "세포질을 종횡으로 가로지르는 단백질 필라멘트의 망으로, 방향성을 갖는 세포의 이동을 담당",
-      "details": ["액틴 필라멘트(actin filament)", "미세소관(microtubule) — 세포 분열 시 방추사로 염색체 이동에 관여", "중간섬유(intermediate filament) — 세포벽이 있는 식물세포에서는 발견되지 않음"],
+      "details": [
+        "액틴 필라멘트(actin filament)",
+        "미세소관(microtubule) — 세포 분열 시 방추사로 염색체 이동에 관여",
+        "중간섬유(intermediate filament) — 세포벽이 있는 식물세포에서는 발견되지 않음"
+      ],
       "keyPoint": "세포의 모양 유지와 세포 내·세포 자체의 이동에 핵심적인 구조",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/cytoskeleton.jpg"
     },
     {
       "id": "eukaryote-origin",
@@ -339,9 +477,15 @@
       "aka": "Origin of Eukaryotes",
       "category": "진핵세포",
       "summary": "진핵세포·박테리아·고세균은 약 30억 년 전 진화 초기에 갈라졌으며, 이후 진핵세포가 미토콘드리아를, 다시 일부가 엽록체를 획득했다",
-      "details": ["조상 원핵세포 → 박테리아 / 고세균으로 분화", "고세균 계열이 미토콘드리아 획득 → 단세포 진핵생물", "단세포 진핵생물 일부가 엽록체 획득 → 식물 계열", "원생동물(단세포 진핵생물)은 섬모충·편모충·아메바 등 엄청난 다양성을 보임"],
+      "details": [
+        "조상 원핵세포 → 박테리아 / 고세균으로 분화",
+        "고세균 계열이 미토콘드리아 획득 → 단세포 진핵생물",
+        "단세포 진핵생물 일부가 엽록체 획득 → 식물 계열",
+        "원생동물(단세포 진핵생물)은 섬모충·편모충·아메바 등 엄청난 다양성을 보임"
+      ],
       "keyPoint": "동물·곰팡이·식물은 모두 미토콘드리아를 가지므로, 미토콘드리아 획득이 이들의 공통 조상 단계에서 일어났음을 시사",
-      "special": null
+      "special": null,
+      "image": "images/cell-basics/eukaryote-origin.jpg"
     },
     {
       "id": "genome-vs-genecount",
@@ -349,9 +493,266 @@
       "aka": "Genome size vs. Gene count",
       "category": "모델생물체와 유전체",
       "summary": "생물종 사이 유전체 크기의 차이는 매우 크지만, 단백질 암호화 유전자 개수의 차이는 상대적으로 작다",
-      "details": ["원핵생물은 유전자 사이 여분 공간이 적어 좁은 유전체에도 효율적으로 유전정보를 압축"],
+      "details": [
+        "원핵생물은 유전자 사이 여분 공간이 적어 좁은 유전체에도 효율적으로 유전정보를 압축"
+      ],
       "keyPoint": "상동성(homology): 공통 조상으로부터 유래해 보존된 유전자 서열 간의 유사성",
-      "special": ["구체적인 유전체 크기·유전자 개수 숫자를 암기할 필요는 없음 — 비례하지 않는다는 개념만 이해하면 됨"]
+      "special": [
+        "구체적인 유전체 크기·유전자 개수 숫자를 암기할 필요는 없음 — 비례하지 않는다는 개념만 이해하면 됨"
+      ]
+    },
+    {
+      "id": "kolliker-mitochondria",
+      "term": "미토콘드리아 최초 발견(근육세포)",
+      "aka": "Kolliker (1857)",
+      "category": "현미경 역사",
+      "summary": "쾰리커는 근육세포를 관찰해 미토콘드리아를 최초로 발견했다.",
+      "details": [],
+      "keyPoint": "세포 구조 발견의 역사(표 1-1)의 한 장면",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "flemming-chromosome",
+      "term": "유사분열 시 염색체 행동 최초 기술",
+      "aka": "Flemming (1879)",
+      "category": "현미경 역사",
+      "summary": "플레밍은 동물세포에서 유사분열 시 염색체의 행동을 명확하게 기술했다.",
+      "details": [],
+      "keyPoint": "세포분열 연구의 초기 이정표",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "cajal-neuron-staining",
+      "term": "신경세포 구조를 보여주는 염색법 개발",
+      "aka": "Cajal (1881)",
+      "category": "현미경 역사",
+      "summary": "카할과 여러 조직학자는 신경세포의 구조와 신경조직의 구성을 보여주는 염색 방법을 개발했다.",
+      "details": [],
+      "keyPoint": "신경생물학의 기초를 세운 관찰법",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "golgi-discovery",
+      "term": "골지체 최초 관찰(질산은 염색)",
+      "aka": "Golgi (1898)",
+      "category": "현미경 역사",
+      "summary": "골지는 세포를 질산은으로 염색해 최초로 골지체를 관찰했다.",
+      "details": [],
+      "keyPoint": "세포소기관 발견사의 대표 사례",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "boveri-chromosome-heredity",
+      "term": "염색체 행동을 유전과 연관시킴",
+      "aka": "Boveri (1902)",
+      "category": "현미경 역사",
+      "summary": "보베리는 유성생식 동안의 염색체 행동을 관찰하여 염색체를 유전과 연관시켰다.",
+      "details": [],
+      "keyPoint": "염색체설(chromosome theory of heredity)의 토대",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "palade-porter-em",
+      "term": "세포내 구조물을 볼 수 있는 전자현미경 개발",
+      "aka": "Palade, Porter and Sjostrand (1952)",
+      "category": "현미경 역사",
+      "summary": "팔라데, 포터, 셰스트란드는 최초로 세포내 구조물들을 관찰할 수 있는 전자현미경을 개발했다.",
+      "details": [
+        "이 기술을 이용한 최초의 업적 중 하나로 헉슬리는 근세포가 단백질 섬유로 구성되어 있음을 보여주었는데, 이는 세포골격에 관한 첫 번째 증거였다"
+      ],
+      "keyPoint": "전자현미경 시대를 연 이정표",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "robertson-membrane",
+      "term": "전자현미경으로 세포막의 이중층 구조 규명",
+      "aka": "Robertson (1957)",
+      "category": "현미경 역사",
+      "summary": "로버트슨은 전자현미경을 이용하여 최초로 세포막의 이중층 구조를 밝혔다.",
+      "details": [],
+      "keyPoint": "세포막 구조 연구의 출발점",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "deduve-fractionation",
+      "term": "세포분획법으로 퍼옥시좀·미토콘드리아·리소좀 분리",
+      "aka": "de Duve (1965)",
+      "category": "현미경 역사",
+      "summary": "드 뒤브와 공동 연구자들이 세포분해기술(세포분획법)을 이용하여 쥐의 간 조직에서 퍼옥시솜, 미토콘드리아 및 리소좀을 분리하는 데 성공했다.",
+      "details": [],
+      "keyPoint": "세포소기관을 물리적으로 분리해 각각의 기능을 연구할 수 있게 한 기법",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "petran-confocal",
+      "term": "최초의 공초점현미경 제작",
+      "aka": "Petran (1968)",
+      "category": "현미경 역사",
+      "summary": "페트란과 공동 연구자들이 최초 공초점현미경을 제작했다.",
+      "details": [],
+      "keyPoint": "공초점현미경 기술의 시작점",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "frye-edidin-fluidity",
+      "term": "형광 항체로 세포막 분자의 유동성 규명",
+      "aka": "Frye and Edidin (1970)",
+      "category": "현미경 역사",
+      "summary": "프라이와 에디딘은 형광 항체를 사용해 세포막 분자가 막의 평면에서 이동 가능한 것을 보이고 세포막의 유동성을 알렸다.",
+      "details": [],
+      "keyPoint": "세포막의 유동 모자이크 모델을 뒷받침한 실험",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "lazarides-weber-cytoskeleton",
+      "term": "세포골격을 염색하는 형광항체 이용법 개발",
+      "aka": "Lazarides and Weber (1974)",
+      "category": "현미경 역사",
+      "summary": "라자라이즈와 웨버는 세포골격을 염색하는 형광항체의 이용법을 개발했다.",
+      "details": [],
+      "keyPoint": "세포골격을 눈으로 직접 관찰할 수 있게 한 기법",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "chalfie-gfp",
+      "term": "살아있는 세포 표지용 GFP(녹색형광단백질) 도입",
+      "aka": "Chalfie (1994)",
+      "category": "현미경 역사",
+      "summary": "챌피와 공동 연구자들은 살아있는 세포 내에서의 단백질 행동 관찰을 위한 표지물질로서 녹색형광단백질(GFP)을 도입했다.",
+      "details": [],
+      "keyPoint": "오늘날 형광현미경 연구에서 가장 널리 쓰이는 표지 기술의 시작",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "betzig-hell-moerner",
+      "term": "초해상능 형광현미경 개발",
+      "aka": "Betzig, Hell and Moerner (1990-2000)",
+      "category": "현미경 역사",
+      "summary": "베치그, 헬, 머너는 초해상능 형광현미경을 개발하여 일반 광학현미경이나 형광현미경으로 볼 수 없는 정도의 작은 생물학적 분자를 관찰 가능하게 하였다.",
+      "details": [],
+      "keyPoint": "2014년 노벨화학상으로 이어진 연구",
+      "special": null,
+      "image": "images/cell-basics/history-timeline.jpg"
+    },
+    {
+      "id": "cell-size-scale",
+      "term": "세포와 구성요소의 크기 스케일",
+      "aka": "Scale of Cell and Components",
+      "category": "현미경-광학",
+      "summary": "세포와 세포내 구성요소들은 mm~nm 단위에 걸쳐 있으며, 관찰에 필요한 현미경 종류가 스케일마다 다르다.",
+      "details": [
+        "눈의 해상능: 약 0.2mm(200μm)",
+        "광학현미경 한계: 약 200nm",
+        "초해상능 형광현미경: 약 20nm",
+        "전자현미경: 약 0.2nm"
+      ],
+      "keyPoint": "관찰 대상의 크기에 따라 적절한 현미경을 선택해야 한다",
+      "special": null,
+      "image": "images/cell-basics/cell-size-scale.jpg"
+    },
+    {
+      "id": "ribosome",
+      "term": "리보솜",
+      "aka": "Ribosome",
+      "category": "진핵세포",
+      "summary": "RNA의 정보에 따라 단백질을 합성하는 세포 내 소기관",
+      "details": [
+        "조면소포체(RER) 표면에 부착되어 있거나 세포기질에 유리 상태로도 존재",
+        "원핵·진핵 모든 세포가 공통으로 가지고 있는 분자 기구"
+      ],
+      "keyPoint": "세포의 공통점(모든 세포가 동일한 분자 기구를 공유) 예시로 자주 언급됨",
+      "special": null,
+      "image": "images/cell-basics/organelle-em.jpg"
+    },
+    {
+      "id": "sickle-cell-mutation",
+      "term": "낫모양적혈구빈혈 돌연변이",
+      "aka": "Sickle Cell Disease Mutation",
+      "category": "세포 개론",
+      "summary": "하나의 뉴클레오타이드 변화가 아미노산 하나를 바꾸어(글루탐산에서 발린으로) 적혈구가 낫 모양으로 변하는 돌연변이 질환",
+      "details": [
+        "말라리아가 많은 지역에서는 이 돌연변이 유전자를 가진 사람이 말라리아에 저항성을 가져 생존에 유리했음(이형접합자 이점)",
+        "돌연변이가 항상 해로운 것은 아니라는 대표적 사례"
+      ],
+      "keyPoint": "돌연변이의 양면성(불리·유리·중립)을 보여주는 대표 사례",
+      "special": null
+    },
+    {
+      "id": "surface-volume-ratio",
+      "term": "세포 크기와 표면적 대 부피 비",
+      "aka": "Surface Area to Volume Ratio",
+      "category": "세포 개론",
+      "summary": "세포가 커질수록 부피에 비해 표면적이 상대적으로 작아져(표면적/부피 비 감소), 물질 교환 효율이 떨어진다.",
+      "details": [
+        "구의 부피는 반지름의 세제곱에, 표면적은 반지름의 제곱에 비례하므로 세포가 클수록 표면적/부피 비가 감소",
+        "세포내막(소포체 등)을 포함하면 실질적인 교환 표면적이 늘어나 이 문제를 어느 정도 보완할 수 있음"
+      ],
+      "keyPoint": "세포가 무한정 커지지 못하고 분열하는 이유와 연결되는 개념",
+      "special": null
+    },
+    {
+      "id": "cell-differentiation-example",
+      "term": "세포 분화의 예",
+      "aka": "Differentiation Example",
+      "category": "세포 개론",
+      "summary": "하나의 수정란이 분열·성장하며 간세포, 수정체세포 등 전혀 다른 형태와 기능을 가진 세포로 분화한다.",
+      "details": [
+        "모든 세포는 동일한 유전체(genome)를 갖지만, 어떤 유전자가 발현되고 억제되는지에 따라 다른 세포로 분화함"
+      ],
+      "keyPoint": "유전체는 같지만 유전자 발현 차등으로 세포 다양성이 나타나는 대표 예시",
+      "special": null
+    },
+    {
+      "id": "golgi-apparatus",
+      "term": "골지체의 구조",
+      "aka": "Golgi Apparatus Structure",
+      "category": "진핵세포",
+      "summary": "막으로 둘러싸인 편평한 원판(소낭)을 층층이 쌓아 놓은 모양의 세포소기관",
+      "details": [
+        "소포체에서 만들어진 단백질을 받아 변형·포장한 뒤 목적지로 보냄",
+        "세포 안에는 여러 층의 골지체가 존재할 수 있음"
+      ],
+      "keyPoint": "방향성 개념과 연결 — 시스면으로 들어와 트랜스면으로 나감(골지체 성숙설)",
+      "special": null,
+      "image": "images/cell-basics/golgi.jpg"
+    },
+    {
+      "id": "endocytosis-exocytosis",
+      "term": "세포내이입과 세포외배출",
+      "aka": "Endocytosis and Exocytosis",
+      "category": "진핵세포",
+      "summary": "진핵세포는 원형질막을 가로질러 지속적으로 세포내이입(물질 도입)과 세포외배출(물질 분비)을 수행한다.",
+      "details": [
+        "세포내 도입된 물질은 먼저 엔도솜(막으로 둘러싸인 세포소기관)으로 전달됨"
+      ],
+      "keyPoint": "세포와 외부 환경 사이의 물질 교환 경로",
+      "special": null,
+      "image": "images/cell-basics/endocytosis-exocytosis.jpg"
+    },
+    {
+      "id": "chromosome-condensation",
+      "term": "염색체의 응축",
+      "aka": "Chromosome Condensation",
+      "category": "진핵세포",
+      "summary": "세포가 분열을 준비하면서 DNA 분자들이 점차 지팡이 형태의 염색체로 응축되며, 이 과정에서 핵막이 분해된다.",
+      "details": [
+        "응축된 염색체는 광학현미경으로도 식별 가능"
+      ],
+      "keyPoint": "평소에는 실처럼 풀어져 있던 DNA가 분열 시에만 뚜렷한 염색체 형태로 관찰됨",
+      "special": null,
+      "image": "images/cell-basics/chromosome.jpg"
     }
   ]
 }

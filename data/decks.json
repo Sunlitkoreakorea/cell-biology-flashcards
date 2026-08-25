@@ -7,7 +7,7 @@
     "quiz": "data/cell-basics-quiz.json",
     "pdf": "pdfs/cell-basics.pdf",
     "pdfName": "[세생1차시] 생명의 기본 단위 세포.pdf",
-    "count": 35
+    "count": 56
   },
   {
     "id": "model-organisms",
@@ -27,6 +27,6 @@
     "quiz": "data/chem-basics-quiz.json",
     "pdf": "pdfs/chem-basics.pdf",
     "pdfName": "[세생2차시] 세포의 화학적 구성 ① 인트로 세포생물학을 위한 화학기초.pdf",
-    "count": 35
+    "count": 42
   }
 ]

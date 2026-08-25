@@ -269,6 +269,16 @@ button.chip.on { background: var(--accent); color: #fff; border-color: var(--acc
 .info-block ul { margin: 2px 0 0; padding-left: 18px; }
 .info-block li { margin-bottom: 2px; }
 
+.card-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin: 4px 0 12px;
+}
+
 .special-block {
   background: color-mix(in srgb, var(--accent-2) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
@@ -417,6 +427,27 @@ table.ref-table .special-tag {
   font-size: 0.98rem;
   margin-bottom: 12px;
   line-height: 1.5;
+}
+
+.category-filter {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 6px 0;
+  z-index: 5;
+}
+
+.exam-q .q-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-bottom: 6px;
+  font-weight: 600;
 }
 
 .exam-q.graded.correct { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
