@@ -28,5 +28,15 @@
     "pdf": "pdfs/chem-basics.pdf",
     "pdfName": "[세생2차시] 세포의 화학적 구성 ① 인트로 세포생물학을 위한 화학기초.pdf",
     "count": 42
+  },
+  {
+    "id": "carbohydrates",
+    "chapter": "2차시",
+    "title": "탄수화물",
+    "file": "data/carbohydrates.json",
+    "quiz": "data/carbohydrates-quiz.json",
+    "pdf": "pdfs/carbohydrates.pdf",
+    "pdfName": "[세생2차시] 세포의 화학적 구성 ② 탄수화물.pdf",
+    "count": 24
   }
 ]
