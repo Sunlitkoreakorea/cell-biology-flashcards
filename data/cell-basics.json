@@ -1,7 +1,7 @@
 {
   "deckId": "cell-basics",
   "title": "생명의 기본 단위: 세포",
-  "source": "[세생1차시] 생명의 기본 단위 세포.pdf + 8/19·8/25 수업 녹음",
+  "source": "[세생1차시] 생명의 기본 단위 세포.pdf + 8/19·8/25 수업 녹음 (PDF 1~27쪽 진도까지만 반영, 원핵세포·진핵세포·모델생물체 단원은 아직 미진행)",
   "cards": [
     {
       "id": "cell-diversity",
@@ -58,7 +58,9 @@
         "예: 아세틸콜린에스테라아제의 촉매 삼중체 — 기질과 결합할 때 구조가 변함(conformational change)"
       ],
       "keyPoint": "구조가 곧 기능을 결정 — conformational change가 단백질 기능 조절의 핵심",
-      "special": ["수업에서 강조한 세포생물학 4대 핵심개념(창발성·구획화·방향성·입체구조) 중 하나 — 컴퓨터 고장으로 칠판 강의로 진행된 부분"]
+      "special": [
+        "수업에서 강조한 세포생물학 4대 핵심개념(창발성·구획화·방향성·입체구조) 중 하나 — 컴퓨터 고장으로 칠판 강의로 진행된 부분"
+      ]
     },
     {
       "id": "emergence",
@@ -179,7 +181,9 @@
         "⑦ 외부 환경에 적응 가능"
       ],
       "keyPoint": "이 7가지 특징을 기준으로 어떤 대상이 생명체인지 아닌지 평가할 수 있다",
-      "special": ["실제 연습문제 형태: 사람·진공청소기·감자 등 구체적 대상을 주고 7가지 특징에 하나씩 맞는지 평가하게 하는 응용문제로 출제됨"]
+      "special": [
+        "실제 연습문제 형태: 사람·진공청소기·감자 등 구체적 대상을 주고 7가지 특징에 하나씩 맞는지 평가하게 하는 응용문제로 출제됨"
+      ]
     },
     {
       "id": "virus-alive",
@@ -382,132 +386,6 @@
       "image": "images/cell-basics/tem.jpg"
     },
     {
-      "id": "nucleus",
-      "term": "핵",
-      "aka": "Nucleus",
-      "category": "진핵세포",
-      "summary": "진핵세포 DNA의 대부분을 포함하는, 세포의 유전정보 저장고",
-      "details": [
-        "핵막으로 둘러싸여 있음"
-      ],
-      "keyPoint": "세포 분열 시 DNA가 응축되어 염색체로 관찰 가능해짐(광학현미경으로 식별 가능)",
-      "special": null,
-      "image": "images/cell-basics/nucleus.jpg"
-    },
-    {
-      "id": "mitochondria",
-      "term": "미토콘드리아",
-      "aka": "Mitochondria",
-      "category": "진핵세포",
-      "summary": "음식물로부터 필요한 에너지를 생산하는 세포소기관",
-      "details": [
-        "외막과 내막의 이중막 구조",
-        "내막이 심하게 주름 잡혀 있어 넓은 표면적 확보"
-      ],
-      "keyPoint": "모양과 크기가 매우 다양하며, 가지가 뻗어 연결된 네트워크를 이루기도 함",
-      "special": null,
-      "image": "images/cell-basics/mitochondria.jpg"
-    },
-    {
-      "id": "chloroplast",
-      "term": "엽록체",
-      "aka": "Chloroplast",
-      "category": "진핵세포",
-      "summary": "햇빛으로부터 에너지를 얻는 식물세포의 소기관(광합성)",
-      "details": [
-        "외막과 내막을 가지며, 빛에너지를 흡수하는 엽록소 분자를 포함한 주름진 내막 구조"
-      ],
-      "keyPoint": "식물세포에서만 발견됨(동물세포에는 없음)",
-      "special": null,
-      "image": "images/cell-basics/chloroplast.jpg"
-    },
-    {
-      "id": "endosymbiosis",
-      "term": "세포내공생설",
-      "aka": "Endosymbiotic Theory",
-      "category": "진핵세포",
-      "summary": "미토콘드리아와 엽록체가 독립생활을 하던 원핵생물이 숙주세포에 유입되어 공생하게 된 것에서 기원했다는 이론",
-      "details": [
-        "미토콘드리아: 초기 혐기성 진핵세포에 호기성 박테리아가 유입되어 공생 → 이중막은 유입된 박테리아의 외막+원형질막에서 유래",
-        "엽록체: 미토콘드리아를 이미 가진 초기 진핵세포에 광합성 가능 박테리아가 유입되어 유래"
-      ],
-      "keyPoint": "미토콘드리아는 식물·동물·곰팡이에서 모두 발견되므로, 계통이 나뉘기(약 15억년 전) 이전에 이미 획득된 것으로 추정",
-      "special": null,
-      "image": "images/cell-basics/endosymbiosis.jpg"
-    },
-    {
-      "id": "endomembrane",
-      "term": "내막계",
-      "aka": "Endomembrane system",
-      "category": "진핵세포",
-      "summary": "막으로 연결된 세포소기관들이 서로 협력해 물질을 생산·운반하는 시스템",
-      "details": [
-        "소포체(ER): 조면소포체(rough ER, 리보솜이 붙어 단백질 합성) vs 활면소포체(smooth ER, 리보솜 없음)",
-        "골지체: 막으로 둘러싸인 편평한 원판(소낭)을 쌓아 놓은 모양",
-        "세포내도입(endocytosis)과 세포외배출(exocytosis)으로 세포 안팎 물질 교환(엔도솜 경유)"
-      ],
-      "keyPoint": "소포체에서 만들어진 단백질이 골지체를 거쳐 목적지로 운반되는 세포내 물류 시스템",
-      "special": null,
-      "image": "images/cell-basics/endomembrane.jpg"
-    },
-    {
-      "id": "cytosol",
-      "term": "세포기질",
-      "aka": "Cytosol",
-      "category": "진핵세포",
-      "summary": "세포소기관을 제외한 세포질 내 나머지 부분으로, 크고 작은 여러 생체분자가 농축된 수성 젤",
-      "details": [
-        "RNA, 단백질, 리보솜 등이 매우 빽빽하게 채워져 있음"
-      ],
-      "keyPoint": "세포 내부가 텅 빈 공간이 아니라 분자로 매우 혼잡한 환경임을 보여줌",
-      "special": null
-    },
-    {
-      "id": "cytoskeleton",
-      "term": "세포골격",
-      "aka": "Cytoskeleton",
-      "category": "진핵세포",
-      "summary": "세포질을 종횡으로 가로지르는 단백질 필라멘트의 망으로, 방향성을 갖는 세포의 이동을 담당",
-      "details": [
-        "액틴 필라멘트(actin filament)",
-        "미세소관(microtubule) — 세포 분열 시 방추사로 염색체 이동에 관여",
-        "중간섬유(intermediate filament) — 세포벽이 있는 식물세포에서는 발견되지 않음"
-      ],
-      "keyPoint": "세포의 모양 유지와 세포 내·세포 자체의 이동에 핵심적인 구조",
-      "special": null,
-      "image": "images/cell-basics/cytoskeleton.jpg"
-    },
-    {
-      "id": "eukaryote-origin",
-      "term": "진핵세포의 기원",
-      "aka": "Origin of Eukaryotes",
-      "category": "진핵세포",
-      "summary": "진핵세포·박테리아·고세균은 약 30억 년 전 진화 초기에 갈라졌으며, 이후 진핵세포가 미토콘드리아를, 다시 일부가 엽록체를 획득했다",
-      "details": [
-        "조상 원핵세포 → 박테리아 / 고세균으로 분화",
-        "고세균 계열이 미토콘드리아 획득 → 단세포 진핵생물",
-        "단세포 진핵생물 일부가 엽록체 획득 → 식물 계열",
-        "원생동물(단세포 진핵생물)은 섬모충·편모충·아메바 등 엄청난 다양성을 보임"
-      ],
-      "keyPoint": "동물·곰팡이·식물은 모두 미토콘드리아를 가지므로, 미토콘드리아 획득이 이들의 공통 조상 단계에서 일어났음을 시사",
-      "special": null,
-      "image": "images/cell-basics/eukaryote-origin.jpg"
-    },
-    {
-      "id": "genome-vs-genecount",
-      "term": "유전체 크기와 유전자 개수",
-      "aka": "Genome size vs. Gene count",
-      "category": "모델생물체와 유전체",
-      "summary": "생물종 사이 유전체 크기의 차이는 매우 크지만, 단백질 암호화 유전자 개수의 차이는 상대적으로 작다",
-      "details": [
-        "원핵생물은 유전자 사이 여분 공간이 적어 좁은 유전체에도 효율적으로 유전정보를 압축"
-      ],
-      "keyPoint": "상동성(homology): 공통 조상으로부터 유래해 보존된 유전자 서열 간의 유사성",
-      "special": [
-        "구체적인 유전체 크기·유전자 개수 숫자를 암기할 필요는 없음 — 비례하지 않는다는 개념만 이해하면 됨"
-      ]
-    },
-    {
       "id": "kolliker-mitochondria",
       "term": "미토콘드리아 최초 발견(근육세포)",
       "aka": "Kolliker (1857)",
@@ -669,20 +547,6 @@
       "image": "images/cell-basics/cell-size-scale.jpg"
     },
     {
-      "id": "ribosome",
-      "term": "리보솜",
-      "aka": "Ribosome",
-      "category": "진핵세포",
-      "summary": "RNA의 정보에 따라 단백질을 합성하는 세포 내 소기관",
-      "details": [
-        "조면소포체(RER) 표면에 부착되어 있거나 세포기질에 유리 상태로도 존재",
-        "원핵·진핵 모든 세포가 공통으로 가지고 있는 분자 기구"
-      ],
-      "keyPoint": "세포의 공통점(모든 세포가 동일한 분자 기구를 공유) 예시로 자주 언급됨",
-      "special": null,
-      "image": "images/cell-basics/organelle-em.jpg"
-    },
-    {
       "id": "sickle-cell-mutation",
       "term": "낫모양적혈구빈혈 돌연변이",
       "aka": "Sickle Cell Disease Mutation",
@@ -719,46 +583,6 @@
       ],
       "keyPoint": "유전체는 같지만 유전자 발현 차등으로 세포 다양성이 나타나는 대표 예시",
       "special": null
-    },
-    {
-      "id": "golgi-apparatus",
-      "term": "골지체의 구조",
-      "aka": "Golgi Apparatus Structure",
-      "category": "진핵세포",
-      "summary": "막으로 둘러싸인 편평한 원판(소낭)을 층층이 쌓아 놓은 모양의 세포소기관",
-      "details": [
-        "소포체에서 만들어진 단백질을 받아 변형·포장한 뒤 목적지로 보냄",
-        "세포 안에는 여러 층의 골지체가 존재할 수 있음"
-      ],
-      "keyPoint": "방향성 개념과 연결 — 시스면으로 들어와 트랜스면으로 나감(골지체 성숙설)",
-      "special": null,
-      "image": "images/cell-basics/golgi.jpg"
-    },
-    {
-      "id": "endocytosis-exocytosis",
-      "term": "세포내이입과 세포외배출",
-      "aka": "Endocytosis and Exocytosis",
-      "category": "진핵세포",
-      "summary": "진핵세포는 원형질막을 가로질러 지속적으로 세포내이입(물질 도입)과 세포외배출(물질 분비)을 수행한다.",
-      "details": [
-        "세포내 도입된 물질은 먼저 엔도솜(막으로 둘러싸인 세포소기관)으로 전달됨"
-      ],
-      "keyPoint": "세포와 외부 환경 사이의 물질 교환 경로",
-      "special": null,
-      "image": "images/cell-basics/endocytosis-exocytosis.jpg"
-    },
-    {
-      "id": "chromosome-condensation",
-      "term": "염색체의 응축",
-      "aka": "Chromosome Condensation",
-      "category": "진핵세포",
-      "summary": "세포가 분열을 준비하면서 DNA 분자들이 점차 지팡이 형태의 염색체로 응축되며, 이 과정에서 핵막이 분해된다.",
-      "details": [
-        "응축된 염색체는 광학현미경으로도 식별 가능"
-      ],
-      "keyPoint": "평소에는 실처럼 풀어져 있던 DNA가 분열 시에만 뚜렷한 염색체 형태로 관찰됨",
-      "special": null,
-      "image": "images/cell-basics/chromosome.jpg"
     }
   ]
 }
